@@ -1,8 +1,11 @@
 /* =========================================================
-   Sân khấu WebGL dùng chung (một canvas cố định toàn màn hình).
-   Mỗi section đăng ký một "neo" (phần tử DOM) + hàm trả về tư thế.
-   Mỗi khung hình: trọng số của neo = độ gần tâm màn hình → trộn tư thế
-   → miếng lót "bay" mượt giữa các section theo thanh cuộn.
+   Sân khấu WebGL dùng chung.
+   - Máy tính (chuột): MỘT canvas cố định toàn màn hình; miếng lót "bay" mượt giữa các
+     section theo thanh cuộn (cuộn mượt Lenis chạy cùng khung hình nên luôn khớp).
+   - Điện thoại / máy tính bảng (cảm ứng): canvas được GẮN VÀO khu vực đang xem và cuộn
+     cùng trang bằng cơ chế gốc của trình duyệt → không bao giờ lệch nhịp hay giật.
+     Đồng thời giảm tải GPU: không đổ bóng thời gian thực, độ phân giải thấp hơn,
+     canvas chỉ to bằng khu vực chứa miếng lót.
    ========================================================= */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -18,16 +21,18 @@ export class Stage {
   constructor(canvas, { reduced = false } = {}) {
     this.canvas = canvas;
     this.reduced = reduced;
+    this.local = isCoarsePointer();
+    if (this.local) canvas.classList.add('is-local');
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.toneMappingExposure = 1.05;
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = !this.local;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer = renderer;
-    this.dprCap = isCoarsePointer() ? 1.5 : 2;
+    this.dprCap = this.local ? 1.25 : 2;
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
@@ -36,11 +41,11 @@ export class Stage {
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    this.scene.environmentIntensity = 0.62;
+    this.scene.environmentIntensity = this.local ? 0.75 : 0.62;
     pmrem.dispose();
 
     const key = new THREE.DirectionalLight(0xfff4e2, 1.9);
-    key.castShadow = true;
+    key.castShadow = !this.local;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.bias = -0.0005;
     key.shadow.normalBias = 0.02;
@@ -52,12 +57,14 @@ export class Stage {
     this.scene.add(rim);
 
     this.model = new InsoleModel({
-      anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()),
+      anisotropy: Math.min(this.local ? 4 : 8, renderer.capabilities.getMaxAnisotropy()),
       coarse: isCoarsePointer(),
+      lite: this.local,
     });
     this.scene.add(this.model.root);
 
     this.anchors = [];
+    this.host = null; // neo đang chứa canvas (chế độ điện thoại)
     this.cur = null;
     this.opacity = 0;
     this.lastOp = -1;
@@ -74,7 +81,11 @@ export class Stage {
 
     this.resize = this.resize.bind(this);
     this.tick = this.tick.bind(this);
-    window.addEventListener('resize', this.resize);
+    if (this.local) {
+      new ResizeObserver(() => this.resize()).observe(canvas);
+    } else {
+      window.addEventListener('resize', this.resize);
+    }
     window.addEventListener('pointermove', (e) => {
       this.pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       this.pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
@@ -83,8 +94,11 @@ export class Stage {
   }
 
   resize() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const w = this.local ? Math.max(1, this.canvas.clientWidth) : window.innerWidth;
+    const h = this.local ? Math.max(1, this.canvas.clientHeight) : window.innerHeight;
+    if (w === this.w && h === this.h) return;
+    this.w = w;
+    this.h = h;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.dprCap));
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
@@ -110,6 +124,11 @@ export class Stage {
 
   setExplodeOverride(value) {
     this.override.target = value;
+  }
+
+  /** Khung tọa độ màn hình của canvas (toàn màn hình hoặc khung trong khu vực). */
+  frameRect() {
+    return this.local ? this.canvas.getBoundingClientRect() : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
   }
 
   /** Kéo để xoay (có quán tính) + chạm để chọn lớp. */
@@ -155,7 +174,8 @@ export class Stage {
 
   pick(x, y) {
     if (this.opacity < 0.2) return null;
-    const ndc = new THREE.Vector2((x / window.innerWidth) * 2 - 1, -(y / window.innerHeight) * 2 + 1);
+    const r = this.frameRect();
+    const ndc = new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
     this.raycaster.setFromCamera(ndc, this.camera);
     const hit = this.raycaster.intersectObjects(this.model.pickables(), false)[0];
     return hit?.object.userData.layer ?? null;
@@ -164,18 +184,49 @@ export class Stage {
   /** Vị trí màn hình (px) của điểm neo một lớp — dùng cho đường chú thích. */
   projectLayer(name) {
     const p = this.model.layerAnchor(name, this.tmp).project(this.camera);
-    return { x: ((p.x + 1) / 2) * window.innerWidth, y: ((1 - p.y) / 2) * window.innerHeight, opacity: this.opacity };
+    const r = this.frameRect();
+    return { x: r.left + ((p.x + 1) / 2) * r.width, y: r.top + ((1 - p.y) / 2) * r.height, opacity: this.opacity };
+  }
+
+  setOpacity(op) {
+    const v = op < 0.01 ? 0 : Math.round(op * 1000) / 1000;
+    if (v !== this.lastOp) {
+      this.canvas.style.opacity = String(v);
+      this.lastOp = v;
+    }
+    return v;
+  }
+
+  dampPose(acc, dt, snapPosition) {
+    if (!this.cur) this.cur = { ...acc };
+    const c = this.cur;
+    if (snapPosition) {
+      c.cx = acc.cx;
+      c.cy = acc.cy;
+    } else {
+      c.cx = damp(c.cx, acc.cx, 10, dt);
+      c.cy = damp(c.cy, acc.cy, 10, dt);
+    }
+    c.size = damp(c.size, acc.size, 8, dt);
+    for (const k of ['tilt', 'spin', 'roll', 'yaw']) c[k] = damp(c[k], acc[k], 7, dt);
+    c.explode = damp(c.explode, acc.explode, 6, dt);
+    c.peel = damp(c.peel, acc.peel, 5, dt);
+    c.fx = damp(c.fx, acc.fx, 4, dt);
   }
 
   tick(time, deltaMs) {
     const dt = clamp(deltaMs / 1000, 0.001, 1 / 20);
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
     const ps = this.pointerSmooth;
     ps.x = damp(ps.x, this.pointer.x, 3, dt);
     ps.y = damp(ps.y, this.pointer.y, 3, dt);
+    if (this.local) this.tickLocal(time, dt);
+    else this.tickGlobal(time, dt);
+  }
 
-    // 1. Trộn tư thế theo các neo đang gần tâm màn hình
+  /* ---------- Máy tính: một canvas cố định, trộn tư thế giữa các neo ---------- */
+  tickGlobal(time, dt) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
     let sumW = 0;
     let maxW = 0;
     let maxVis = 0;
@@ -190,32 +241,64 @@ export class Stage {
       const d = (rect.top + rect.height / 2 - vh / 2) / vh;
       const w = Math.exp(-(d * d) / (a.reach * a.reach));
       if (w < 0.003) continue;
-      const pose = a.provider({ rect, vw, vh, time, dt, pointer: ps, weight: w });
+      const pose = a.provider({ rect, vw, vh, time, dt, pointer: this.pointerSmooth, weight: w });
       sumW += w;
       maxW = Math.max(maxW, w);
       for (const k of KEYS) acc[k] += (pose[k] ?? DEFAULTS[k]) * w;
     }
     if (sumW > 0) {
       for (const k of KEYS) acc[k] /= sumW;
-      if (!this.cur) this.cur = { ...acc };
-      const c = this.cur;
-      c.cx = damp(c.cx, acc.cx, 10, dt);
-      c.cy = damp(c.cy, acc.cy, 10, dt);
-      c.size = damp(c.size, acc.size, 8, dt);
-      for (const k of ['tilt', 'spin', 'roll', 'yaw']) c[k] = damp(c[k], acc[k], 7, dt);
-      c.explode = damp(c.explode, acc.explode, 6, dt);
-      c.peel = damp(c.peel, acc.peel, 5, dt);
-      c.fx = damp(c.fx, acc.fx, 4, dt);
+      this.dampPose(acc, dt, false);
     }
     this.opacity = damp(this.opacity, clamp(Math.max(maxVis, maxW * 2.4 - 0.15), 0, 1), 8, dt);
-    const op = this.opacity < 0.01 ? 0 : Math.round(this.opacity * 1000) / 1000;
-    if (op !== this.lastOp) {
-      this.canvas.style.opacity = String(op);
-      this.lastOp = op;
-    }
-    if (!op || !this.cur) return;
+    if (!this.setOpacity(this.opacity) || !this.cur) return;
+    this.renderFrame(dt, time, vw, vh);
+  }
 
-    // 2. Xoay của người dùng (quán tính, tự về góc đẹp khi rảnh tay)
+  /* ---------- Điện thoại: canvas nằm trong khu vực đang xem ---------- */
+  tickLocal(time, dt) {
+    const vh = window.innerHeight;
+    const vw = window.innerWidth;
+    let best = null;
+    let bestScore = 0;
+    for (const a of this.anchors) {
+      const r = a.el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      const overlap = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      if (overlap <= 0) continue;
+      const score = overlap / Math.min(r.height, vh);
+      if (score > bestScore) { best = a; bestScore = score; }
+    }
+    if (!best) {
+      this.opacity = 0;
+      this.setOpacity(0);
+      return;
+    }
+    if (best !== this.host) {
+      // Chuyển canvas sang khu vực mới (giữ nguyên ngữ cảnh WebGL), hiện dần
+      best.el.appendChild(this.canvas);
+      this.host = best;
+      this.cur = null;
+      this.opacity = 0;
+      this.resize();
+    }
+    const rect = best.el.getBoundingClientRect();
+    const frame = this.canvas.getBoundingClientRect();
+    const pose = best.provider({ rect, vw, vh, time, dt, pointer: this.pointerSmooth, weight: 1 });
+    const acc = {};
+    for (const k of KEYS) acc[k] = pose[k] ?? DEFAULTS[k];
+    // Tọa độ trong khung canvas — không đổi khi cuộn, nên mô hình "dính" chặt vào trang
+    acc.cx = pose.cx - frame.left;
+    acc.cy = pose.cy - frame.top;
+    this.dampPose(acc, dt, true);
+    this.opacity = damp(this.opacity, 1, 6, dt);
+    this.setOpacity(this.opacity);
+    this.renderFrame(dt, time, this.w, this.h);
+  }
+
+  /* ---------- Đặt mô hình + vẽ (dùng chung) ---------- */
+  renderFrame(dt, time, W, H) {
+    // Xoay của người dùng (quán tính, tự về góc đẹp khi rảnh tay)
     const u = this.user;
     if (!u.dragging) {
       u.spin += u.vSpin * dt;
@@ -226,7 +309,7 @@ export class Stage {
       }
     }
 
-    // 3. Tách lớp thủ công + chọn lớp
+    // Tách lớp thủ công + chọn lớp
     const ov = this.override;
     ov.mix = damp(ov.mix, ov.target === null ? 0 : 1, 5, dt);
     if (ov.target !== null) ov.value = damp(ov.value, ov.target, 5, dt);
@@ -235,10 +318,10 @@ export class Stage {
     this.focusMix = damp(this.focusMix, this.focus ? 1 : 0, 6, dt);
     explode = Math.max(explode, 0.8 * this.focusMix);
 
-    // 4. Đặt mô hình vào đúng vị trí của neo
+    // Đặt mô hình vào đúng vị trí của neo
     const m = this.model;
-    const wpp = this.worldH / vh;
-    m.root.position.set((c.cx - vw / 2) * wpp, -(c.cy - vh / 2) * wpp, 0);
+    const wpp = this.worldH / H;
+    m.root.position.set((c.cx - W / 2) * wpp, -(c.cy - H / 2) * wpp, 0);
     const s = (c.size * wpp) / LENGTH;
     m.root.scale.setScalar(s);
     m.yaw.rotation.y = c.yaw;
@@ -256,20 +339,22 @@ export class Stage {
       viewportH: this.viewportH,
     });
 
-    // 5. Ánh sáng chính & vùng bóng đi theo mô hình
+    // Ánh sáng chính & vùng bóng đi theo mô hình
     const k = this.key;
     k.position.set(m.root.position.x - 4 * s, m.root.position.y + 7 * s, 6 * s + 2);
     k.target.position.copy(m.root.position);
-    const sc = k.shadow.camera;
-    const ext = 3 * s;
-    if (Math.abs(sc.right - ext) > 1e-3) {
-      sc.left = -ext;
-      sc.right = ext;
-      sc.top = ext;
-      sc.bottom = -ext;
-      sc.near = 0.1;
-      sc.far = 30 * s + 12;
-      sc.updateProjectionMatrix();
+    if (k.castShadow) {
+      const sc = k.shadow.camera;
+      const ext = 3 * s;
+      if (Math.abs(sc.right - ext) > 1e-3) {
+        sc.left = -ext;
+        sc.right = ext;
+        sc.top = ext;
+        sc.bottom = -ext;
+        sc.near = 0.1;
+        sc.far = 30 * s + 12;
+        sc.updateProjectionMatrix();
+      }
     }
 
     this.renderer.render(this.scene, this.camera);

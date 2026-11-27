@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Bảo mật: chỉ cho phép tài nguyên của chính website + font Google + flipbook Heyzine.
+       Nếu sửa 2 đoạn <script> nội tuyến bên dưới, phải tính lại mã sha256 trong script-src. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-e2g5HkZP+fghbsY1m7moq4GopOo7zRRaAHNyQ2Q7oSI=' 'sha256-Fr0fF0sjU47PxvRygowzV9fmZP537864zpBdG8tWPmc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src https://heyzine.com https://*.heyzine.com; worker-src 'self' blob:; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>CLIMASOLE — Designed to Adapt | SOLEUTION</title>
   <meta name="description" content="CLIMASOLE – Hệ thống lót giày mô-đun thích ứng khí hậu từ vật liệu có nguồn gốc thực vật. Một đế nền – Hai chế độ – Nhiều vòng đời. Dự án của đội SOLEUTION, Trường THPT FPT Đà Nẵng.">
   <meta name="theme-color" content="#174C43">
@@ -1063,10 +1067,10 @@
       <div class="refs__body">
         <p>Các nguồn tham khảo tập trung vào: tương tác giữa cellulose và nước; đặc tính vật lý và cơ học của xơ dừa; nhiệt độ, độ ẩm và sự thoải mái bên trong giày; nguyên tắc thiết kế tuần hoàn; khảo sát thực tế của nhóm SOLEUTION.</p>
         <ul>
-          <li>Ellen MacArthur Foundation — Design and the Circular Economy. <a href="https://www.ellenmacarthurfoundation.org/design-and-the-circular-economy-deep-dive" target="_blank" rel="noopener">ellenmacarthurfoundation.org</a></li>
-          <li>Ellen MacArthur Foundation — Circular Design Guide. <a href="https://www.ellenmacarthurfoundation.org/circular-design-guide-a-guide-to-get-going" target="_blank" rel="noopener">ellenmacarthurfoundation.org</a></li>
-          <li>Nghiên cứu về vật liệu giày, nhiệt độ, độ ẩm và cảm nhận thoải mái. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9518374/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC9518374</a></li>
-          <li>Nghiên cứu về vật liệu composite xơ dừa. <a href="https://doi.org/10.3390/jcs9100516" target="_blank" rel="noopener">doi.org/10.3390/jcs9100516</a></li>
+          <li>Ellen MacArthur Foundation — Design and the Circular Economy. <a href="https://www.ellenmacarthurfoundation.org/design-and-the-circular-economy-deep-dive" target="_blank" rel="noopener noreferrer">ellenmacarthurfoundation.org</a></li>
+          <li>Ellen MacArthur Foundation — Circular Design Guide. <a href="https://www.ellenmacarthurfoundation.org/circular-design-guide-a-guide-to-get-going" target="_blank" rel="noopener noreferrer">ellenmacarthurfoundation.org</a></li>
+          <li>Nghiên cứu về vật liệu giày, nhiệt độ, độ ẩm và cảm nhận thoải mái. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9518374/" target="_blank" rel="noopener noreferrer">pmc.ncbi.nlm.nih.gov/articles/PMC9518374</a></li>
+          <li>Nghiên cứu về vật liệu composite xơ dừa. <a href="https://doi.org/10.3390/jcs9100516" target="_blank" rel="noopener noreferrer">doi.org/10.3390/jcs9100516</a></li>
           <li>Khảo sát CLIMASOLE của nhóm SOLEUTION, năm 2026, 23 người tham gia.</li>
         </ul>
         <p class="small">Danh mục tài liệu khoa học đầy đủ sẽ được đối chiếu với slide tài liệu tham khảo của nhóm trước khi đăng website chính thức.</p>

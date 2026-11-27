@@ -65,7 +65,10 @@ function setOpacity(object, opacity) {
 }
 
 export class InsoleModel {
-  constructor({ anisotropy = 8, coarse = false } = {}) {
+  constructor({ anisotropy = 8, coarse = false, lite = false } = {}) {
+    // lite (điện thoại): vải không dùng hiệu ứng ánh "sheen", không đổ bóng thời gian thực
+    const Fabric = lite ? THREE.MeshStandardMaterial : THREE.MeshPhysicalMaterial;
+    const sheen = (o) => (lite ? {} : o);
     this.root = new THREE.Group();
     this.yaw = new THREE.Group();
     this.roll = new THREE.Group();
@@ -89,16 +92,16 @@ export class InsoleModel {
     const eva = evaTextures(anisotropy);
 
     const mats = {
-      comfortTop: new THREE.MeshPhysicalMaterial({
+      comfortTop: new Fabric({
         map: knit.map, bumpMap: knit.bump, bumpScale: 2.2, roughness: 0.93,
-        sheen: 0.7, sheenRoughness: 0.7, sheenColor: new THREE.Color('#fff2d8'),
+        ...sheen({ sheen: 0.7, sheenRoughness: 0.7, sheenColor: new THREE.Color('#fff2d8') }),
       }),
       comfortSide: new THREE.MeshStandardMaterial({ color: '#d6bf9a', roughness: 0.95 }),
       airTop: new THREE.MeshStandardMaterial({ map: foam.map, bumpMap: foam.bump, bumpScale: 1.6, roughness: 0.84 }),
       airSide: new THREE.MeshStandardMaterial({ color: '#79a468', roughness: 0.9 }),
-      dryTop: new THREE.MeshPhysicalMaterial({
+      dryTop: new Fabric({
         map: quilt.map, bumpMap: quilt.bump, bumpScale: 3.2, roughness: 0.96,
-        sheen: 0.45, sheenRoughness: 0.8, sheenColor: new THREE.Color('#ffffff'),
+        ...sheen({ sheen: 0.45, sheenRoughness: 0.8, sheenColor: new THREE.Color('#ffffff') }),
       }),
       drySide: new THREE.MeshStandardMaterial({ color: '#dcd1bb', roughness: 0.95 }),
       baseTop: new THREE.MeshStandardMaterial({ map: eva.map, bumpMap: eva.bump, bumpScale: 0.9, roughness: 0.8 }),
@@ -107,8 +110,8 @@ export class InsoleModel {
 
     const mesh = (geo, top, side, layer) => {
       const m = new THREE.Mesh(geo, [top, side]);
-      m.castShadow = true;
-      m.receiveShadow = true;
+      m.castShadow = !lite;
+      m.receiveShadow = !lite;
       m.userData.layer = layer;
       return m;
     };

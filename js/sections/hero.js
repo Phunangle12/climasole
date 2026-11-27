@@ -17,6 +17,8 @@ function initRain(canvas, host, reduced) {
   let drops = [];
   let running = !reduced;
   const resize = () => {
+    // Thanh địa chỉ điện thoại ẩn/hiện cũng phát sự kiện resize → chỉ dựng lại khi kích thước thật đổi
+    if (host.clientWidth === w && host.clientHeight === h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = host.clientWidth;
     h = host.clientHeight;
@@ -71,13 +73,17 @@ export function initHero({ stage, reduced, scroller }) {
   initRain(hero.querySelector('.hero__rain'), hero, reduced);
 
   // Chữ khổng lồ luôn vừa khít chiều ngang
-  const fitWord = () => {
+  let fitW = 0;
+  const fitWord = (force) => {
+    const pw = word.parentElement.clientWidth;
+    if (force !== true && pw === fitW) return; // bỏ qua resize chỉ do thanh địa chỉ
+    fitW = pw;
     word.style.fontSize = '';
     const avail = word.parentElement.clientWidth - parseFloat(getComputedStyle(word.parentElement).paddingLeft) * 2;
     const w = word.scrollWidth;
     if (w > 0) word.style.fontSize = `${(parseFloat(getComputedStyle(word).fontSize) * avail * 0.995) / w}px`;
   };
-  document.fonts?.ready.then(fitWord);
+  document.fonts?.ready.then(() => fitWord(true));
   window.addEventListener('resize', fitWord);
   fitWord();
 
@@ -169,7 +175,7 @@ export function initHero({ stage, reduced, scroller }) {
   // Dựng sẵn timeline (đặt trạng thái ẩn ban đầu) ngay khi font sẵn sàng — lúc này preloader
   // vẫn đang che màn hình, nên không có khoảnh khắc nội dung nhấp nháy.
   const ensureIntro = () => (introTl ||= buildIntro());
-  if (!reduced) (document.fonts?.ready ?? Promise.resolve()).then(() => { fitWord(); ensureIntro(); });
+  if (!reduced) (document.fonts?.ready ?? Promise.resolve()).then(() => { fitWord(true); ensureIntro(); });
 
   return {
     intro() {

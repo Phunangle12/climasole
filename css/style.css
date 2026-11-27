@@ -403,12 +403,12 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 500; }
 .modes[data-mode="dry"] .modes__bg--dry { clip-path: circle(150% at 50% 20%); }
 .modes__rays { position: absolute; width: 90vmax; height: 90vmax; left: 50%; top: -30vmax; margin-left: -45vmax; opacity: 0.6; }
 .modes__drizzle {
-  position: absolute; inset: -20% 0 0; opacity: 0.35;
+  position: absolute; inset: -180px 0 0; opacity: 0.35; will-change: transform;
   background-image: repeating-linear-gradient(105deg, transparent 0 22px, rgba(245, 241, 230, 0.55) 22px 23.5px, transparent 23.5px 64px);
   background-size: 100% 180px;
   animation: drizzle 1.2s linear infinite;
 }
-@keyframes drizzle { to { background-position: -48px 180px; } }
+@keyframes drizzle { to { transform: translate3d(0, 180px, 0); } } /* transform: không vẽ lại mỗi khung hình */
 .modes__bg::after { content: ""; position: absolute; inset: 0; background-image: var(--noise); opacity: 0.25; mix-blend-mode: multiply; }
 
 .modes__inner { position: relative; padding: calc(var(--nav-h) + 8vh) var(--gutter) 12vh; }

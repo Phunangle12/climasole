@@ -81,6 +81,6 @@ if (webgl) {
 }
 
 fontsReady.then(() => ScrollTrigger.refresh());
-// Móc kiểm thử (xem trạng thái trong DevTools): window.__climasole.stage
-window.__climasole = { stage, scroller };
+
+// (đã gỡ móc kiểm thử window.__climasole cho bản phát hành)
 runPreloader({ reduced }).then(() => hero.intro());
