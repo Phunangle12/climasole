@@ -267,7 +267,9 @@
    HIỆU NĂNG TRÊN THIẾT BỊ CẢM ỨNG (điện thoại / máy tính bảng)
    ========================================================= */
 /* Canvas 3D nằm trong khu vực đang xem → cuộn cùng trang, không lệch nhịp */
-.stage.is-local { position: absolute; inset: auto; left: -12%; top: -18%; width: 124%; height: 136%; z-index: 0; }
+/* max-width: none — reset chung đặt canvas { max-width: 100% } sẽ cắt mất mép phải.
+   Vùng vẽ rộng hơn khu vực để lớp tách ra / nắp cotton mở không chạm mép. */
+.stage.is-local { position: absolute; inset: auto; left: -20%; top: -40%; width: 140%; height: 180%; max-width: none; z-index: 0; }
 .insole-anchor .concept-note { z-index: 1; }
 
 @media (pointer: coarse) {
