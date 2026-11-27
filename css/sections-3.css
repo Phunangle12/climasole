@@ -279,3 +279,13 @@
   .paper::before, .grid-paper::before, .hero__bg::after, .modes__bg::after, .handbook::before { mix-blend-mode: normal; opacity: 0.1; }
   .ncard { box-shadow: inset 0 0 0 1.5px rgba(23, 76, 67, 0.12); }
 }
+
+/* Ảnh thành viên thật trong khung polaroid */
+.polaroid__photo.has-photo::before { content: none; }
+.polaroid__photo.has-photo img { object-position: 50% 22%; pointer-events: none; }
+
+/* Danh mục tài liệu tham khảo đánh số 01–06 */
+.refs__list { display: grid; gap: 14px; padding: 0; list-style: none; counter-reset: ref; }
+.refs__list li { position: relative; padding-left: 3em; counter-increment: ref; font-size: 0.92rem; line-height: 1.55; color: rgba(245, 241, 230, 0.86); }
+.refs__list li::before { content: counter(ref, decimal-leading-zero); position: absolute; left: 0; top: -0.1em; font-family: var(--f-serif); font-style: italic; font-size: 1.35rem; color: var(--c-sun); }
+.refs__list b { display: block; margin-bottom: 2px; color: var(--c-cream); }
