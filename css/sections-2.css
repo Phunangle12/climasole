@@ -5,10 +5,11 @@
 
 /* ---------- ODOMETER (số lăn) ---------- */
 .odo { display: inline-flex; align-items: flex-start; font-variant-numeric: tabular-nums; }
-.odo__col { display: inline-block; height: 1em; overflow: hidden; line-height: 1; }
+/* Ô cao 1.16em (lớn hơn khung chữ số) để không lộ chữ số bên cạnh */
+.odo__col { display: inline-block; height: 1.16em; overflow: hidden; line-height: 1.16; }
 .odo__strip { display: flex; flex-direction: column; will-change: transform; }
-.odo__strip span { display: block; height: 1em; line-height: 1; text-align: center; }
-.odo__sym { line-height: 1; }
+.odo__strip span { display: block; height: 1.16em; line-height: 1.16; text-align: center; }
+.odo__sym { line-height: 1.16; }
 
 /* ---------- 06 (bổ sung). Dải DRY: sơ đồ 3 giai đoạn cần chiều ngang rộng ---------- */
 .strip[data-strip="dry"] { grid-template-columns: 1fr; }

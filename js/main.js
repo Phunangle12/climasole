@@ -66,7 +66,9 @@ const fontsReady = Promise.race([document.fonts?.ready ?? Promise.resolve(), new
 
 // Mô hình 3D: nạp sau khi font sẵn sàng (nhãn vải dùng font Be Vietnam Pro).
 // Máy không hỗ trợ WebGL → giữ hình SVG minh họa tĩnh.
-if (supportsWebGL()) {
+const webgl = supportsWebGL();
+document.documentElement.classList.toggle('no-webgl', !webgl);
+if (webgl) {
   fontsReady
     .then(() => import('./three/stage.js'))
     .then(({ Stage }) => {

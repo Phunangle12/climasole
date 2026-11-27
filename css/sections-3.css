@@ -42,7 +42,7 @@
 .meet__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3vh 5vw; align-items: center; max-width: 1400px; margin: 0 auto; padding: 0 var(--gutter); }
 .meet__head { position: relative; z-index: 6; }
 .meet__anchor { height: min(62vh, 560px); }
-.meet__name { display: flex; flex-wrap: wrap; align-items: flex-end; margin: 44px 0 18px; font-size: clamp(3.2rem, 7.2vw, 7.4rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; color: var(--c-forest); }
+.meet__name { display: flex; flex-wrap: nowrap; white-space: nowrap; align-items: flex-end; margin: 44px 0 18px; font-size: clamp(2.6rem, 5.2vw, 6rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; color: var(--c-forest); }
 .meet__word { position: relative; display: inline-flex; align-items: baseline; }
 .meet__word--b { margin-left: 0.25em; }
 .meet__word small { position: absolute; left: 0.08em; top: -1.5em; font-size: 0.14em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: var(--c-rain-deep); }
@@ -74,6 +74,11 @@
 .mat--cellulose .mat__visual { background: #d4e9ef; }
 .mat--cotton .mat__visual { background: var(--c-sage); }
 .mat__scene { position: absolute; inset: 0; }
+/* Máy không chạy được WebGL: hình nền vật liệu tĩnh thay cho cảnh 3D */
+.no-webgl .mat--coir .mat__scene { background: repeating-linear-gradient(35deg, rgba(90, 60, 30, 0.38) 0 3px, transparent 3px 12px), repeating-linear-gradient(-28deg, rgba(255, 240, 210, 0.45) 0 2px, transparent 2px 14px), var(--c-beige); }
+.no-webgl .mat--cellulose .mat__scene { background: radial-gradient(circle at 22px 22px, #1e5a4e 0 7px, transparent 8px) 0 0 / 78px 52px, radial-gradient(circle at 58px 36px, #327a92 0 6px, transparent 7px) 0 0 / 78px 52px, #d4e9ef; }
+.no-webgl .mat--cotton .mat__scene { background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.75) 0 7px, transparent 7px 14px), repeating-linear-gradient(90deg, rgba(190, 175, 150, 0.35) 0 7px, transparent 7px 14px), #f2ece0; }
+.no-webgl .mat__legend { display: none; }
 .mat__cap { position: absolute; left: 14px; bottom: 12px; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.72; }
 .mat__legend { position: absolute; right: 12px; top: 12px; display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; background: rgba(245, 241, 230, 0.9); font-size: 0.72rem; }
 .mat__legend li { display: flex; align-items: center; gap: 7px; }
@@ -169,7 +174,7 @@
 .team__word { margin: 18px 0 20px; line-height: 1; color: var(--c-forest); }
 .team__eq { display: flex; align-items: center; gap: 0.4em; font-size: clamp(1.3rem, 2.4vw, 2.2rem); font-weight: 700; letter-spacing: 0.04em; color: var(--c-rain-deep); }
 .team__eq i { font-style: normal; color: var(--c-forest); }
-.team__result { display: block; margin-top: 10px; font-size: clamp(3.2rem, 7.6vw, 7.6rem); font-weight: 800; letter-spacing: -0.05em; }
+.team__result { display: block; margin-top: 10px; font-size: clamp(2.6rem, 5.6vw, 6.2rem); font-weight: 800; letter-spacing: -0.05em; white-space: nowrap; }
 .team__result .char { display: inline-block; }
 .team__u { display: inline-block; color: var(--c-rain-deep); }
 .team__info { display: grid; gap: 10px; margin-top: 26px; }
@@ -200,7 +205,9 @@
 
 /* ---------- FOOTER + TÀI LIỆU THAM KHẢO ---------- */
 .footer { gap: 26px; }
-.footer__top { display: grid; gap: 8px; }
+.footer__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.footer__qr { margin: 0; display: grid; justify-items: center; gap: 8px; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.footer__qr img { width: 112px; height: 112px; border-radius: 12px; }
 .footer__brand { margin-bottom: 0; }
 .refs { border-top: 1px solid rgba(245, 241, 230, 0.2); border-bottom: 1px solid rgba(245, 241, 230, 0.2); }
 .refs summary { display: flex; align-items: center; justify-content: space-between; min-height: 64px; cursor: pointer; list-style: none; font-size: 1.1rem; font-weight: 700; }

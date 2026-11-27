@@ -1,0 +1,355 @@
+/* =========================================================
+   CLIMASOLE — "Một thành phố – Hai mùa – Hai nhu cầu."
+   Cảnh chia đôi mùa khô / mùa mưa (js/components/seasons.js).
+   Mọi selector nằm trong .seasons-scene.
+   --split (do JS ghi) = vị trí đường chia, tính theo % chiều ngang
+   (desktop) hoặc chiều dọc (điện thoại, class .is-stacked).
+   ========================================================= */
+
+.seasons-scene {
+  --split: 50%;
+  --ss-pad: clamp(20px, 4vw, 64px);
+  --ss-top: calc(var(--nav-h, 76px) + clamp(8px, 2.2vh, 28px));
+  --ss-title-b: 30%;
+  --ss-note-h: 40px;
+  --ss-handle: 64px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  overflow: hidden;
+  isolation: isolate;
+  contain: layout paint;
+  color: var(--c-forest, #174c43);
+  font-family: var(--f-sans, "Be Vietnam Pro", system-ui, sans-serif);
+  -webkit-tap-highlight-color: transparent;
+}
+.seasons-scene *, .seasons-scene *::before, .seasons-scene *::after { box-sizing: border-box; }
+.seasons-scene.is-dragging { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+
+/* ---------- Hai nửa cảnh (mỗi nửa là một cảnh hoàn chỉnh, bị cắt bởi --split) ---------- */
+.seasons-scene__half {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(23, 76, 67, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 76, 67, 0.055) 1px, transparent 1px);
+  background-size: 34px 34px;
+  background-position: -1px -1px;
+}
+.seasons-scene__half--dry {
+  z-index: 1;
+  background-color: var(--c-sun, #ebc64b);
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+.seasons-scene__half--rain {
+  z-index: 2;
+  background-color: var(--c-rain, #76b6c9);
+  clip-path: inset(0 0 0 var(--split));
+}
+.seasons-scene.is-stacked .seasons-scene__half--dry { clip-path: inset(0 0 calc(100% - var(--split)) 0); }
+.seasons-scene.is-stacked .seasons-scene__half--rain { clip-path: inset(var(--split) 0 0 0); }
+
+/* Hạt giấy (không blend để nhẹ khi canvas đang chạy) */
+.seasons-scene__half::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background-image: var(--noise, none);
+  opacity: 0.2;
+}
+
+/* ---------- Lớp đồ họa ---------- */
+.seasons-scene__layer,
+.seasons-scene__rain {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.seasons-scene__rays,
+.seasons-scene__sun,
+.seasons-scene__cloud,
+.seasons-scene__shoe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.seasons-scene__rays { opacity: 0.6; will-change: transform; }
+.seasons-scene__rays polygon { fill: var(--c-sun-soft, #f3dc8a); }
+.seasons-scene__sun { will-change: transform, opacity; }
+.seasons-scene__cloud { will-change: transform; }
+.seasons-scene__cloud svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.seasons-scene__sun svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.seasons-scene__shoe { display: block; max-width: none; }
+.seasons-scene__rain { z-index: 3; }
+.seasons-scene__cloud { z-index: 4; }
+
+/* ---------- Khối chữ mỗi mùa ---------- */
+.seasons-scene__copy {
+  position: absolute;
+  z-index: 6;
+  top: calc(var(--ss-title-b) + clamp(18px, 5.5vh, 72px));
+  width: clamp(250px, 28.5vw, 450px);
+  will-change: transform, opacity;
+}
+.seasons-scene__copy--dry { left: var(--ss-pad); transform-origin: 0 40%; }
+.seasons-scene__copy--rain { right: var(--ss-pad); text-align: right; transform-origin: 100% 40%; }
+
+.seasons-scene__label {
+  margin: 0 0 0.3em;
+  font-family: var(--f-sans, "Be Vietnam Pro", system-ui, sans-serif);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5.6vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: var(--c-forest, #174c43);
+  white-space: nowrap;
+}
+.seasons-scene__text {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.3vw, 1.3rem);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--c-ink, #26332d);
+  text-wrap: pretty;
+}
+.seasons-scene__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 1.15em 0 0;
+  padding: 0.55em 1.05em 0.55em 0.75em;
+  border-radius: 999px;
+  background: var(--c-cream, #f5f1e6);
+  color: var(--c-forest, #174c43);
+  font-size: clamp(0.82rem, 0.95vw, 0.95rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  box-shadow: 0 0 0 1.5px rgba(23, 76, 67, 0.9), 0 12px 28px -14px rgba(15, 53, 48, 0.55);
+}
+.seasons-scene__tag b { font-weight: 800; }
+.seasons-scene__ico {
+  width: 1.35em;
+  height: 1.35em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Tiêu đề & chú thích (nằm trên cả hai nửa) ---------- */
+.seasons-scene__title {
+  position: absolute;
+  z-index: 12;
+  left: 50%;
+  top: var(--ss-top);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--ss-pad));
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  font-family: var(--f-sans, "Be Vietnam Pro", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.5vw, 3.7rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--c-forest, #174c43);
+  pointer-events: none;
+}
+.seasons-scene__title-line { display: block; }
+.seasons-scene__title em {
+  position: relative;
+  display: inline-block;
+  font-family: var(--f-serif, "Playfair Display", Georgia, serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  padding: 0 0.04em;
+}
+.seasons-scene__scribble {
+  position: absolute;
+  left: -4%;
+  bottom: -0.16em;
+  width: 108%;
+  height: 0.3em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--c-forest, #174c43);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.seasons-scene__note {
+  position: absolute;
+  z-index: 12;
+  left: 50%;
+  bottom: clamp(14px, 2.8vh, 30px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--ss-pad));
+  margin: 0;
+  padding: 0.5em 1.05em 0.5em 0.8em;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(245, 241, 230, 0.92);
+  color: var(--c-forest, #174c43);
+  font-size: clamp(0.76rem, 0.85vw, 0.86rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  box-shadow: 0 0 0 1px rgba(23, 76, 67, 0.22);
+}
+.seasons-scene__note .seasons-scene__ico { width: 1.25em; height: 1.25em; stroke-width: 2; }
+
+/* ---------- Đường chia + tay nắm ---------- */
+.seasons-scene__divider {
+  position: absolute;
+  z-index: 11;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  margin-left: -1px;
+  background: rgba(23, 76, 67, 0.78);
+  pointer-events: none;
+  will-change: transform;
+}
+.seasons-scene__divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  width: 10px;
+  background: repeating-linear-gradient(to bottom, rgba(23, 76, 67, 0.5) 0 1.5px, transparent 1.5px 17px);
+  -webkit-mask: linear-gradient(90deg, #000 0 3px, transparent 3px 7px, #000 7px);
+  mask: linear-gradient(90deg, #000 0 3px, transparent 3px 7px, #000 7px);
+}
+.seasons-scene.is-stacked .seasons-scene__divider { width: 100%; height: 2px; margin: -1px 0 0; }
+.seasons-scene.is-stacked .seasons-scene__divider::before {
+  top: -4px; bottom: auto; left: 0; right: 0; width: auto; height: 10px;
+  background: repeating-linear-gradient(to right, rgba(23, 76, 67, 0.5) 0 1.5px, transparent 1.5px 17px);
+  -webkit-mask: linear-gradient(180deg, #000 0 3px, transparent 3px 7px, #000 7px);
+  mask: linear-gradient(180deg, #000 0 3px, transparent 3px 7px, #000 7px);
+}
+
+.seasons-scene__handle {
+  position: absolute;
+  z-index: 13;
+  left: 0;
+  top: 0;
+  width: var(--ss-handle);
+  height: var(--ss-handle);
+  margin: calc(var(--ss-handle) / -2) 0 0 calc(var(--ss-handle) / -2);
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  will-change: transform;
+}
+.seasons-scene.is-dragging .seasons-scene__handle { cursor: grabbing; }
+.seasons-scene__knob {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 50%;
+  background: var(--c-cream, #f5f1e6);
+  color: var(--c-forest, #174c43);
+  box-shadow: 0 0 0 2px var(--c-forest, #174c43), 0 16px 34px -12px rgba(15, 53, 48, 0.65);
+  transition: transform 0.45s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 0.3s;
+}
+.seasons-scene__knob .seasons-scene__ico { width: 21px; height: 21px; stroke-width: 1.8; }
+.seasons-scene__knob i {
+  width: 1.5px;
+  height: 24px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.32;
+}
+.seasons-scene__handle:hover .seasons-scene__knob { transform: scale(1.07); }
+.seasons-scene.is-dragging .seasons-scene__knob { transform: scale(0.94); }
+.seasons-scene__handle:focus-visible .seasons-scene__knob {
+  box-shadow: 0 0 0 2px var(--c-forest, #174c43), 0 0 0 6px var(--c-cream, #f5f1e6), 0 0 0 8.5px var(--c-forest, #174c43);
+}
+.seasons-scene__chev {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  fill: none;
+  stroke: var(--c-forest, #174c43);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.seasons-scene__chev--a { left: -21px; animation: ss-nudge-l 2.6s var(--ease-in-out, ease-in-out) infinite; }
+.seasons-scene__chev--b { right: -21px; animation: ss-nudge-r 2.6s var(--ease-in-out, ease-in-out) infinite; }
+@keyframes ss-nudge-l { 0%, 60%, 100% { transform: translateX(0); } 30% { transform: translateX(-4px); } }
+@keyframes ss-nudge-r { 0%, 60%, 100% { transform: translateX(0); } 30% { transform: translateX(4px); } }
+.seasons-scene.is-dragging .seasons-scene__chev { animation: none; opacity: 0.4; }
+.seasons-scene.is-paused .seasons-scene__chev { animation-play-state: paused; }
+
+/* ---------- Điện thoại / khung hẹp: chia TRÊN (khô) – DƯỚI (mưa) ---------- */
+.seasons-scene.is-stacked {
+  --ss-handle: 52px;
+  --ss-pad: 20px;
+  --ss-top: calc(var(--nav-h, 76px) + 4px);
+}
+.seasons-scene.is-stacked .seasons-scene__title {
+  font-size: clamp(1.32rem, 6.3vw, 2.1rem);
+  line-height: 1.1;
+}
+.seasons-scene.is-stacked .seasons-scene__copy {
+  left: var(--ss-pad);
+  right: var(--ss-pad);
+  width: auto;
+  text-align: left;
+}
+.seasons-scene.is-stacked .seasons-scene__copy--dry { top: calc(var(--ss-title-b) + 14px); transform-origin: 0 0; }
+.seasons-scene.is-stacked .seasons-scene__copy--rain {
+  top: auto;
+  bottom: calc(var(--ss-note-h) + 26px);
+  transform-origin: 0 100%;
+}
+.seasons-scene.is-stacked .seasons-scene__label { font-size: clamp(2rem, 9.6vw, 2.9rem); margin-bottom: 0.22em; }
+.seasons-scene.is-stacked .seasons-scene__text { font-size: clamp(0.97rem, 4.1vw, 1.08rem); line-height: 1.45; max-width: 34em; }
+.seasons-scene.is-stacked .seasons-scene__tag { margin-top: 0.75em; font-size: clamp(0.76rem, 3.4vw, 0.86rem); }
+.seasons-scene.is-stacked .seasons-scene__note {
+  width: auto;
+  white-space: normal;
+  text-align: left;
+  font-size: 0.74rem;
+  border-radius: 14px;
+}
+.seasons-scene.is-stacked .seasons-scene__handle { cursor: default; touch-action: pan-y; }
+.seasons-scene.is-stacked .seasons-scene__knob { flex-direction: column; gap: 2px; }
+.seasons-scene.is-stacked .seasons-scene__knob .seasons-scene__ico { width: 18px; height: 18px; }
+.seasons-scene.is-stacked .seasons-scene__knob i { width: 20px; height: 1.5px; }
+.seasons-scene.is-stacked .seasons-scene__handle:hover .seasons-scene__knob { transform: none; }
+.seasons-scene.is-stacked .seasons-scene__chev { display: none; }
+
+/* ---------- Giảm chuyển động ---------- */
+.seasons-scene.is-reduced .seasons-scene__chev { animation: none; }
+.seasons-scene.is-reduced .seasons-scene__knob { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .seasons-scene .seasons-scene__chev { animation: none; }
+}
