@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLIMASOLE — Lab hai mùa</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500;1,600&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components/seasons.css">
+  <style>
+    /* Khung lab — chỉ dùng cho trang thử nghiệm này */
+    .lab-bar {
+      position: fixed; left: 12px; bottom: 12px; z-index: 50;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+      max-width: calc(100% - 24px); padding: 8px 14px; border-radius: 14px;
+      background: rgba(245, 241, 230, 0.94); box-shadow: 0 8px 24px -10px rgba(15, 53, 48, 0.5);
+      font-size: 13px;
+    }
+    .lab-bar label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .lab-bar input[type="range"] { width: min(220px, 50vw); accent-color: var(--c-forest); }
+    .lab-bar output { min-width: 5ch; font-variant-numeric: tabular-nums; }
+    .lab-bar button { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(38, 51, 45, 0.3); background: #fff; cursor: pointer; }
+    .lab-full { position: relative; height: 100vh; height: 100svh; }
+    .lab-sep { padding: 48px 16px; text-align: center; color: var(--c-forest); font-weight: 700; }
+    .lab-after { min-height: 60vh; display: grid; place-items: center; opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <section class="lab-full" id="demo" aria-label="Thử bằng thanh tiến trình"></section>
+
+  <p class="lab-sep">Bên dưới: cuộn thật (ScrollTrigger ghim 2.5 màn hình)</p>
+  <section class="lab-full" id="scroll-demo" aria-label="Thử bằng cuộn thật"></section>
+  <p class="lab-after">Hết phần ghim.</p>
+
+  <div class="lab-bar">
+    <label>t <input type="range" id="t" min="0" max="1" step="0.001" value="0"></label>
+    <output id="t-out" for="t">0.000</output>
+    <button type="button" id="play">Chạy 0 → 1</button>
+    <label><input type="checkbox" id="reduced"> Giảm chuyển động</label>
+  </div>
+
+  <script src="../vendor/gsap/gsap.min.js"></script>
+  <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="../vendor/gsap/CustomEase.min.js"></script>
+  <script type="module">
+    import { mountSeasons } from '../js/components/seasons.js';
+
+    const { gsap, ScrollTrigger, CustomEase } = window;
+    gsap.registerPlugin(ScrollTrigger, CustomEase);
+    CustomEase.create('climaOut', 'M0,0 C0.16,1 0.3,1 1,1');
+
+    const $ = (s) => document.querySelector(s);
+    const range = $('#t');
+    const out = $('#t-out');
+    const reduced = $('#reduced');
+    let api = null;
+    let apiScroll = null;
+    let playTween = null;
+
+    function setT(v) {
+      range.value = v;
+      out.textContent = Number(v).toFixed(3);
+      api && api.setProgress(Number(v));
+    }
+    function remount() {
+      api && api.destroy();
+      api = mountSeasons($('#demo'), { reducedMotion: reduced.checked });
+      api.setProgress(Number(range.value));
+    }
+
+    // Cuộn thật: ghim 2.5 màn hình, t = tiến trình ghim; chỉ chạy khi section trong khung nhìn
+    const pin = ScrollTrigger.create({
+      trigger: '#scroll-demo', start: 'top top', end: '+=250%', pin: true,
+      onUpdate: (self) => apiScroll && apiScroll.setProgress(self.progress),
+    });
+    const vis = ScrollTrigger.create({
+      trigger: '#scroll-demo', start: 'top bottom',
+      end: () => `+=${pin.end - pin.start + window.innerHeight * 2}`,
+      onToggle: (self) => apiScroll && apiScroll.setActive(self.isActive),
+    });
+    function remountScroll() {
+      apiScroll && apiScroll.destroy();
+      apiScroll = mountSeasons($('#scroll-demo'), { reducedMotion: reduced.checked });
+      apiScroll.setProgress(pin.progress);
+      apiScroll.setActive(vis.isActive);
+    }
+
+    range.addEventListener('input', () => { playTween && playTween.kill(); setT(range.value); });
+    reduced.addEventListener('change', () => { remount(); remountScroll(); });
+    $('#play').addEventListener('click', () => {
+      playTween && playTween.kill();
+      const p = { t: 0 };
+      playTween = gsap.to(p, { t: 1, duration: 8, ease: 'none', onUpdate: () => setT(p.t.toFixed(3)) });
+    });
+
+    remount();
+    remountScroll();
+    window.__lab = { get api() { return api; }, get apiScroll() { return apiScroll; }, remount, setT };
+  </script>
+</body>
+</html>

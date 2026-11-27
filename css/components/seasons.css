@@ -334,7 +334,12 @@
 .seasons-scene.is-stacked .seasons-scene__text { font-size: clamp(0.97rem, 4.1vw, 1.08rem); line-height: 1.45; max-width: 34em; }
 .seasons-scene.is-stacked .seasons-scene__tag { margin-top: 0.75em; font-size: clamp(0.76rem, 3.4vw, 0.86rem); }
 .seasons-scene.is-stacked .seasons-scene__note {
-  width: auto;
+  left: var(--ss-pad);
+  right: var(--ss-pad);
+  width: fit-content;
+  max-width: none;
+  margin: 0 auto;
+  transform: none;
   white-space: normal;
   text-align: left;
   font-size: 0.74rem;
