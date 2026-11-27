@@ -245,7 +245,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 500; }
 .menu-open .nav__mark-progress { stroke: var(--c-cream); }
 
 /* ---------- 5. HERO ---------- */
-.hero { position: relative; min-height: 100svh; overflow: hidden; color: var(--c-forest); }
+.hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; color: var(--c-forest); }
 .hero__bg { position: absolute; inset: 0; }
 .hero__sun { position: absolute; inset: 0; background: var(--c-sun); }
 .hero__rays { position: absolute; width: 70vmax; height: 70vmax; left: -18vmax; top: -24vmax; opacity: 0.55; will-change: transform; }
@@ -263,7 +263,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 500; }
 .hero__bg::after { content: ""; position: absolute; inset: 0; background-image: var(--noise); opacity: 0.28; mix-blend-mode: multiply; pointer-events: none; }
 
 .hero__inner {
-  position: relative; min-height: 100svh;
+  position: relative; min-height: 100vh; min-height: 100svh;
   padding: calc(var(--nav-h) + 3vh) var(--gutter) 3vh;
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto auto;
   column-gap: 20px;
@@ -330,7 +330,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 500; }
 .star--rain { color: var(--c-rain); }
 
 /* ---------- 7. ANATOMY ---------- */
-.anatomy { position: relative; height: 100svh; min-height: 640px; overflow: hidden; }
+.anatomy { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; }
 .anatomy .bignum { right: -2vw; bottom: -8vw; }
 .anatomy__inner {
   position: relative; height: 100%;
@@ -545,7 +545,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 500; }
   .hero__word { font-size: 17.6vw; margin-top: 12px; }
   .hero__scroll { display: none; }
 
-  .anatomy { height: 100svh; min-height: 600px; }
+  .anatomy { height: 100vh; height: 100svh; min-height: 600px; }
   .anatomy__inner { display: flex; flex-direction: column; gap: 10px; padding: calc(var(--nav-h) + 10px) var(--gutter) 16px; }
   .anatomy__intro .h2 { margin: 10px 0 6px; font-size: 2.3rem; }
   .anatomy__intro .lead { font-size: 0.95rem; }

@@ -9,7 +9,7 @@
 .story__lead { max-width: 40em; font-size: var(--fs-lead); }
 .story__question { max-width: 17em; font-size: clamp(2.2rem, 5.2vw, 5.4rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; color: var(--c-forest); }
 .story__question em { font-weight: 500; }
-.story__seasons { position: relative; height: 100svh; overflow: hidden; background: var(--c-sun); }
+.story__seasons { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--c-sun); }
 .story__seasons > [data-seasons-host] { position: absolute; inset: 0; }
 .story__fallback { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
 .story__seasons.is-mounted .story__fallback { display: none; }
@@ -61,7 +61,7 @@
 
 /* ---------- 07. THƯ VIỆN VẬT LIỆU ---------- */
 .materials { position: relative; overflow: hidden; background: var(--c-forest); color: var(--c-cream); }
-.materials__pin { height: 100svh; display: flex; flex-direction: column; padding: calc(var(--nav-h) + 3vh) 0 4vh; }
+.materials__pin { height: 100vh; height: 100svh; display: flex; flex-direction: column; padding: calc(var(--nav-h) + 3vh) 0 4vh; }
 .materials__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 40px; padding: 0 var(--gutter); }
 .materials .eyebrow { color: var(--c-cream); }
 .materials__head .h2 { margin-top: 10px; font-size: clamp(2.2rem, 4.2vw, 4.4rem); color: var(--c-cream); }
@@ -106,7 +106,7 @@
 
 /* ---------- 08. CÁCH DÙNG ---------- */
 .howto { position: relative; }
-.howto__pin { height: 100svh; display: flex; flex-direction: column; padding: calc(var(--nav-h) + 3vh) var(--gutter) 3vh; }
+.howto__pin { height: 100vh; height: 100svh; display: flex; flex-direction: column; padding: calc(var(--nav-h) + 3vh) var(--gutter) 3vh; }
 .howto__head .h2 { margin-top: 10px; font-size: clamp(2.2rem, 4.2vw, 4.4rem); }
 .howto__stage { position: relative; z-index: 6; flex: 1; min-height: 0; display: grid; place-items: center; }
 .howto__stage > [data-howto-host] { width: 100%; height: 100%; }
@@ -193,7 +193,7 @@
 .tape { display: none; }
 
 /* ---------- 15. THÔNG ĐIỆP CUỐI ---------- */
-.final { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4vw; align-items: center; min-height: 100svh; padding: 14vh var(--gutter); background: var(--c-forest); color: var(--c-cream); }
+.final { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4vw; align-items: center; min-height: 100vh; min-height: 100svh; padding: 14vh var(--gutter); background: var(--c-forest); color: var(--c-cream); }
 .final__anchor { height: min(70vh, 640px); }
 .final__copy { position: relative; z-index: 6; }
 .final__title { font-size: clamp(2.4rem, 4.8vw, 5.2rem); font-weight: 700; line-height: 1.03; letter-spacing: -0.035em; }
@@ -289,3 +289,16 @@
 .refs__list li { position: relative; padding-left: 3em; counter-increment: ref; font-size: 0.92rem; line-height: 1.55; color: rgba(245, 241, 230, 0.86); }
 .refs__list li::before { content: counter(ref, decimal-leading-zero); position: absolute; left: 0; top: -0.1em; font-family: var(--f-serif); font-style: italic; font-size: 1.35rem; color: var(--c-sun); }
 .refs__list b { display: block; margin-bottom: 2px; color: var(--c-cream); }
+
+/* Chế độ "giảm chuyển động" (Windows tắt hiệu ứng động) & trình duyệt cũ:
+   không ghim/trượt ngang → thẻ vật liệu xếp dọc, có chiều cao thật (trước đây bị co còn ~49px). */
+.mat { min-height: 440px; }
+.mat--summary { min-height: 0; }
+.reduced-motion .materials__track { flex-direction: column; flex-wrap: nowrap; width: auto; gap: 24px; padding-bottom: 10vh; }
+.reduced-motion .mat { width: 100%; height: min(78vh, 640px); }
+.reduced-motion .mat--summary { height: auto; }
+.reduced-motion .howto__stage { margin-top: 28px; }
+@media (max-width: 760px) {
+  .mat { min-height: 0; }
+  .reduced-motion .mat { height: auto; }
+}

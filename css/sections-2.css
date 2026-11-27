@@ -87,7 +87,7 @@
 .survey[data-tone="sun"] { --tone: var(--c-sun); --tone-ink: var(--c-forest); --tone-soft: #f6e6ae; }
 .survey[data-tone="rain"] { --tone: var(--c-rain); --tone-ink: var(--c-forest); --tone-soft: #cfe6ee; }
 .survey__pin {
-  position: relative; height: 100svh; min-height: 620px;
+  position: relative; height: 100vh; height: 100svh; min-height: 620px;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 5vw;
   padding: calc(var(--nav-h) + 4vh) var(--gutter) 5vh;
 }
@@ -150,7 +150,7 @@
 .life { position: relative; overflow: hidden; }
 .life__inner {
   display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 5vw; align-items: center;
-  min-height: 100svh; max-width: 1440px; margin: 0 auto; padding: calc(var(--nav-h) + 2vh) var(--gutter) 3vh;
+  min-height: 100vh; min-height: 100svh; max-width: 1440px; margin: 0 auto; padding: calc(var(--nav-h) + 2vh) var(--gutter) 3vh;
 }
 .life__intro { position: relative; z-index: 6; }
 /* Đoạn ghim cao đúng 1 màn hình → cỡ chữ co theo cả chiều cao để không bị cắt */
@@ -169,7 +169,7 @@
 /* ---------- 13. CẨM NANG ---------- */
 .handbook { position: relative; overflow: hidden; background: var(--c-forest); color: var(--c-cream); }
 .handbook::before { content: ""; position: absolute; inset: 0; background-image: var(--noise); opacity: 0.3; mix-blend-mode: soft-light; pointer-events: none; }
-.handbook__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6vw; align-items: center; min-height: 100svh; max-width: 1320px; margin: 0 auto; padding: 14vh var(--gutter); }
+.handbook__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6vw; align-items: center; min-height: 100vh; min-height: 100svh; max-width: 1320px; margin: 0 auto; padding: 14vh var(--gutter); }
 .handbook .eyebrow, .handbook .h2 { color: var(--c-cream); }
 .handbook .h2 em { color: var(--c-sun); }
 .handbook .h2 { margin: 16px 0; font-size: clamp(2.6rem, 5vw, 5.2rem); }
