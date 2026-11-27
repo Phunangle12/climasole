@@ -21,7 +21,8 @@ export class Stage {
   constructor(canvas, { reduced = false } = {}) {
     this.canvas = canvas;
     this.reduced = reduced;
-    this.local = isCoarsePointer();
+    // ?touch3d trên URL: ép chế độ điện thoại để kiểm thử trên máy tính
+    this.local = isCoarsePointer() || new URLSearchParams(location.search).has('touch3d');
     if (this.local) canvas.classList.add('is-local');
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
