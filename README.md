@@ -3,6 +3,21 @@
 Website giới thiệu CLIMASOLE – hệ thống lót giày mô-đun thích ứng khí hậu.
 HTML/CSS/JavaScript thuần, **không cần bước build**. Thư viện đã nằm sẵn trong `vendor/`.
 
+- **Link công khai:** https://phunangle12.github.io/climasole/
+- **Mã QR:** `assets/qr/climasole-qr.png` (in ấn, 1200 px) · `assets/qr/climasole-qr.svg` (vector)
+
+## Cập nhật website đang chạy
+
+Website được phục vụ bằng GitHub Pages từ nhánh `main` của repo `Phunangle12/climasole`. Sửa file, rồi:
+
+```bash
+git add -A
+git commit -m "Cập nhật nội dung"
+git push
+```
+
+Khoảng 1 phút sau, bản mới sẽ lên link công khai.
+
 ## Xem thử trên máy
 
 ```bash
