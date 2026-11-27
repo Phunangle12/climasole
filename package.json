@@ -1,0 +1,10 @@
+{
+  "name": "climasole-web",
+  "private": true,
+  "type": "module",
+  "description": "Website giới thiệu dự án CLIMASOLE — đội SOLEUTION, THPT FPT Đà Nẵng",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "build:svg": "node tools/build-svg.mjs"
+  }
+}

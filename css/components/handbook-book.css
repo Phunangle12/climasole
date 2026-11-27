@@ -1,0 +1,570 @@
+/* =========================================================
+   CLIMASOLE — Cẩm nang 3D (handbook-book)
+   CSS 3D thuần: bìa trước + gáy bo tròn + khối trang + bìa sau.
+   - Mọi selector nằm dưới .hb-book.
+   - Kích thước dùng đơn vị cqi (= 1% bề rộng cuốn sách) nên cả cuốn
+     co giãn như một bản in, chữ luôn đúng tỉ lệ.
+   - Hình học (--hb-t / --hb-c / --hb-s) phải khớp GEO trong
+     js/components/handbook-book.js.
+   ========================================================= */
+
+.hb-book {
+  --hb-forest: var(--c-forest, #174c43);
+  --hb-forest-deep: var(--c-forest-deep, #0f3530);
+  --hb-cream: var(--c-cream, #f5f1e6);
+  --hb-sun: var(--c-sun, #ebc64b);
+  --hb-sun-soft: var(--c-sun-soft, #f3dc8a);
+  --hb-rain: var(--c-rain, #76b6c9);
+  --hb-beige: var(--c-beige, #b89a76);
+  --hb-sage: var(--c-sage, #dde9e1);
+  --hb-ink: var(--c-ink, #26332d);
+  --hb-paper: #fbf8f0;
+  --hb-sans: var(--f-sans, "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif);
+  --hb-serif: var(--f-serif, "Playfair Display", Georgia, "Times New Roman", serif);
+
+  /* Hình học (cqi) — độ dày, bìa cứng, phần bìa chờm ra ngoài khối trang */
+  --hb-t: 5cqi;
+  --hb-c: 0.7cqi;
+  --hb-s: 0cqi; /* khối trang phẳng mép với bìa (bìa mềm đóng keo) — không mặt phẳng cạnh nào cắt qua bìa */
+  --hb-b: calc(var(--hb-t) - 2 * var(--hb-c));
+  --hb-rx: 1.6cqi; /* độ phồng của gáy */
+  /* Khe hở cho mọi dải cạnh vuông góc: không dải nào được chạm mép một mặt lớn.
+     Nếu chạm (đồng phẳng với đường biên), Chrome chia đa giác 3D sai và bỏ raster
+     cả mảng mặt bìa khi sách bị cuộn khuất một phần. Khe < 1px nên không thấy. */
+  --hb-e: max(0.5px, 0.12cqi);
+
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1 / 1.414;
+  margin-inline: auto;
+  color: var(--hb-ink);
+  font-family: var(--hb-sans);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+}
+@media (max-width: 560px) {
+  .hb-book { max-width: 260px; }
+}
+
+.hb-book *,
+.hb-book *::before,
+.hb-book *::after { box-sizing: border-box; }
+
+.hb-book .hb-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Sân khấu 3D ---------- */
+.hb-book .hb-scene {
+  position: absolute; inset: 0;
+  perspective: 410cqi;
+  perspective-origin: 50% 42%;
+  pointer-events: none;
+}
+.hb-book .hb-rig {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  pointer-events: auto;
+}
+.hb-book .hb-g {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+}
+/* Không đặt overflow/clip-path lên các mặt 3D (mọi nội dung con nằm gọn trong mặt)
+   và luôn giữ khe --hb-e giữa dải cạnh với mép các mặt lớn — xem ghi chú ở trên. */
+.hb-book .hb-face {
+  position: absolute;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+/* lớp phủ = mặt phẳng 3D riêng, nằm cao hơn mặt của nó 0.04cqi (opacity do JS) */
+.hb-book .hb-ovl {
+  inset: 0;
+  background: var(--hb-ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Bóng đổ dưới sách (chỉ transform/opacity) ---------- */
+.hb-book .hb-shadow {
+  position: absolute; left: 0; top: 50%;
+  width: 100%; height: 16cqi; margin-top: -8cqi;
+}
+/* will-change chỉ bật khi đang chuyển động (JS thêm .is-live), để lúc đứng yên
+   trình duyệt raster lại chữ cho sắc nét */
+.hb-book.is-live .hb-rig,
+.hb-book.is-live .hb-cover,
+.hb-book.is-live .hb-endleaf,
+.hb-book.is-live .hb-leaf,
+.hb-book.is-live .hb-sheen,
+.hb-book.is-live .hb-shadow { will-change: transform; }
+.hb-book .hb-shadow i {
+  position: absolute; border-radius: 50%;
+}
+.hb-book .hb-shadow__soft {
+  inset: 0 -6%;
+  background: radial-gradient(closest-side, rgba(12, 28, 24, 0.34), rgba(12, 28, 24, 0.16) 52%, rgba(12, 28, 24, 0) 100%);
+}
+.hb-book .hb-shadow__tight {
+  inset: 30% 6%;
+  background: radial-gradient(closest-side, rgba(10, 22, 19, 0.6), rgba(10, 22, 19, 0.28) 55%, rgba(10, 22, 19, 0) 100%);
+}
+
+/* ---------- Bìa sau (mặt trong + cạnh) ---------- */
+.hb-book .hb-back {
+  inset: 0;
+  border-radius: 0.5cqi 1cqi 1cqi 0.5cqi;
+  transform: translateZ(calc(var(--hb-t) / -2 + var(--hb-c)));
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0) 9%),
+    var(--hb-forest-deep);
+}
+/* cạnh bìa sau: dày (C - e), đặt lùi ra ngoài 2e */
+.hb-book .hb-back-edge--r {
+  top: 0; height: 100%; left: calc(100% + 2 * var(--hb-e));
+  width: calc(var(--hb-c) - var(--hb-e)); margin-left: calc((var(--hb-c) - var(--hb-e)) / -2);
+  transform: translateZ(calc(var(--hb-t) / -2 + (var(--hb-c) - var(--hb-e)) / 2)) rotateY(90deg);
+  background: #cfc5ae;
+}
+.hb-book .hb-back-edge--t,
+.hb-book .hb-back-edge--b {
+  left: 0; width: 100%;
+  height: calc(var(--hb-c) - var(--hb-e)); margin-top: calc((var(--hb-c) - var(--hb-e)) / -2);
+}
+.hb-book .hb-back-edge--t { top: calc(-2 * var(--hb-e)); transform: translateZ(calc(var(--hb-t) / -2 + (var(--hb-c) - var(--hb-e)) / 2)) rotateX(90deg); background: #e6dfcc; }
+.hb-book .hb-back-edge--b { top: calc(100% + 2 * var(--hb-e)); transform: translateZ(calc(var(--hb-t) / -2 + (var(--hb-c) - var(--hb-e)) / 2)) rotateX(-90deg); background: #c9bfa8; }
+
+/* ---------- Gáy sách bo tròn (các mặt nhỏ do JS dựng, có khe nhỏ giữa các mặt) ---------- */
+.hb-book .hb-spine__facet {
+  top: 0; height: 100%; left: 0;
+  background-color: #e9e1cf;
+}
+/* tấm lót phía sau các mặt gáy: che khe giữa các mặt */
+.hb-book .hb-spine__back {
+  top: 0; height: 100%; left: calc(var(--hb-rx) * -0.6 - 0.42cqi);
+  width: calc(var(--hb-t) - 0.8cqi); margin-left: calc((var(--hb-t) - 0.8cqi) / -2);
+  transform: rotateY(-90deg);
+  background: #d3c9b3;
+}
+/* nắp hai đầu gáy (nửa elip) để không nhìn xuyên vào trong gáy */
+.hb-book .hb-spine__cap {
+  left: calc(var(--hb-rx) * -1 - 0.42cqi); width: var(--hb-rx);
+  height: calc(var(--hb-t) - 0.4cqi); margin-top: calc((var(--hb-t) - 0.4cqi) / -2);
+  border-radius: 100% 0 0 100% / 50% 0 0 50%;
+  background: linear-gradient(90deg, #cfc5ae, #e4dcc8);
+}
+.hb-book .hb-spine__cap--t { top: calc(-1 * var(--hb-e)); transform: rotateX(90deg); }
+.hb-book .hb-spine__cap--b { top: calc(100% + var(--hb-e)); transform: rotateX(-90deg); background: linear-gradient(90deg, #c2b79e, #d6cdb7); }
+
+/* ---------- Khối trang ---------- */
+.hb-book .hb-edge {
+  background-color: #efe8d8;
+  background-image:
+    linear-gradient(var(--hb-edge-dir), rgba(38, 51, 45, 0.2), rgba(38, 51, 45, 0) 20%, rgba(38, 51, 45, 0) 80%, rgba(38, 51, 45, 0.16)),
+    repeating-linear-gradient(var(--hb-edge-dir), rgba(120, 104, 78, 0) 0 0.9cqi, rgba(120, 104, 78, 0.16) 0.9cqi 1.05cqi),
+    repeating-linear-gradient(var(--hb-edge-dir), #f7f2e6 0 0.26cqi, #ddd3bf 0.26cqi 0.38cqi);
+}
+.hb-book .hb-edge--fore {
+  --hb-edge-dir: 90deg;
+  top: var(--hb-s); height: calc(100% - 2 * var(--hb-s));
+  left: calc(100% - var(--hb-s) + 1.5 * var(--hb-e));
+  width: calc(var(--hb-b) - 2 * var(--hb-e)); margin-left: calc((var(--hb-b) - 2 * var(--hb-e)) / -2);
+  transform: rotateY(90deg);
+}
+.hb-book .hb-edge--fore::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.1));
+}
+.hb-book .hb-edge--top,
+.hb-book .hb-edge--bottom {
+  --hb-edge-dir: 180deg;
+  left: 0; width: calc(100% - var(--hb-s));
+  height: calc(var(--hb-b) - 2 * var(--hb-e)); margin-top: calc((var(--hb-b) - 2 * var(--hb-e)) / -2);
+}
+.hb-book .hb-edge--top { top: calc(var(--hb-s) - 1.5 * var(--hb-e)); transform: rotateX(90deg); }
+.hb-book .hb-edge--bottom { top: calc(100% - var(--hb-s) + 1.5 * var(--hb-e)); transform: rotateX(-90deg); }
+.hb-book .hb-edge--bottom::after { content: ""; position: absolute; inset: 0; background: rgba(38, 51, 45, 0.1); }
+
+.hb-book .hb-leaf-pos {
+  position: absolute;
+  top: var(--hb-s); bottom: var(--hb-s); left: 0; right: var(--hb-s);
+  transform-style: preserve-3d;
+}
+.hb-book .hb-leaf-pos--base { transform: translateZ(calc(var(--hb-b) / 2 - 1.65cqi)); }
+.hb-book .hb-leaf-pos--2 { transform: translateZ(calc(var(--hb-b) / 2 - 1.2cqi)); }
+.hb-book .hb-leaf-pos--1 { transform: translateZ(calc(var(--hb-b) / 2 - 0.75cqi)); }
+.hb-book .hb-leaf-pos--0 { transform: translateZ(calc(var(--hb-b) / 2 - 0.3cqi)); }
+
+/* .hb-leaf = bản lề của một tờ (JS xoay), chứa mặt giấy + lớp phủ */
+.hb-book .hb-leaf {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+}
+.hb-book .hb-leaf__face {
+  inset: 0;
+  border-radius: 0 0.5cqi 0.5cqi 0;
+  background-color: #f6f1e5;
+  background-image: linear-gradient(90deg, rgba(38, 51, 45, 0.16), rgba(38, 51, 45, 0) 7%);
+}
+.hb-book .hb-leaf__face--b2 { background-color: #f3eee1; }
+.hb-book .hb-leaf__face--base { background-color: #efe9db; }
+.hb-book .hb-ovl--ao {
+  border-radius: 0 0.5cqi 0.5cqi 0;
+  transform: translateZ(0.04cqi);
+  background: linear-gradient(90deg, rgba(38, 51, 45, 0.55), rgba(38, 51, 45, 0.12) 55%, rgba(38, 51, 45, 0.04));
+}
+
+/* ---------- Trang đầu: mục lục ---------- */
+.hb-book .hb-page {
+  display: flex; flex-direction: column;
+  padding: 7.4cqi 6.4cqi 5.6cqi 8.4cqi;
+  color: var(--hb-ink);
+  background-color: var(--hb-paper);
+  background-image:
+    linear-gradient(90deg, rgba(38, 51, 45, 0.2), rgba(38, 51, 45, 0.05) 4%, rgba(38, 51, 45, 0) 9%),
+    radial-gradient(rgba(23, 76, 67, 0.13) 0.16cqi, transparent 0.2cqi);
+  background-size: 100% 100%, 4.6cqi 4.6cqi;
+  background-position: 0 0, 2.3cqi 2.3cqi;
+}
+.hb-book .hb-page::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background-image: var(--noise, none);
+  opacity: 0.1;
+}
+.hb-book .hb-page__kicker {
+  margin: 0;
+  display: flex; align-items: center; gap: 1.6cqi;
+  font-size: 1.95cqi; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--hb-forest);
+}
+.hb-book .hb-page__kicker::after {
+  content: ""; flex: 1; height: 1px; background: rgba(23, 76, 67, 0.25);
+}
+.hb-book .hb-page__title {
+  margin: 3.6cqi 0 0;
+  font-size: 8.4cqi; font-weight: 700; line-height: 1.02; letter-spacing: -0.035em;
+  color: var(--hb-forest);
+}
+.hb-book .hb-page__title em {
+  display: block;
+  font-family: var(--hb-serif); font-style: italic; font-weight: 500; letter-spacing: -0.01em;
+}
+.hb-book .hb-split {
+  display: flex; width: 22cqi; height: 0.8cqi; margin-top: 3cqi; border-radius: 1cqi; overflow: hidden;
+}
+.hb-book .hb-split i { flex: 1; background: var(--hb-sun); }
+.hb-book .hb-split i + i { background: var(--hb-rain); }
+
+.hb-book .hb-toc {
+  margin: 4.4cqi 0 0; padding: 0; list-style: none;
+  display: grid; gap: 0;
+}
+.hb-book .hb-toc li {
+  display: grid; grid-template-columns: 8cqi 1fr; align-items: baseline;
+  padding: 1.62cqi 0 1.58cqi;
+  border-bottom: 1px dashed rgba(23, 76, 67, 0.2);
+}
+.hb-book .hb-toc li:first-child { border-top: 1px solid rgba(23, 76, 67, 0.28); }
+.hb-book .hb-toc__n {
+  font-family: var(--hb-serif); font-style: italic; font-weight: 500;
+  font-size: 3.5cqi; line-height: 1; color: var(--hb-forest);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.hb-book .hb-toc__t {
+  font-size: 3.3cqi; font-weight: 500; line-height: 1.25; letter-spacing: -0.005em;
+}
+.hb-book .hb-toc__t mark {
+  color: inherit; padding: 0 0.4cqi; margin: 0 -0.4cqi;
+  background: linear-gradient(176deg, transparent 52%, var(--hb-sun-soft) 52%, var(--hb-sun-soft) 90%, transparent 90%);
+}
+.hb-book .hb-page__foot {
+  margin: auto 0 0;
+  padding-top: 2.6cqi;
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 2cqi; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--hb-forest); opacity: 0.85;
+}
+.hb-book .hb-page__foot em {
+  font-family: var(--hb-serif); font-style: italic; font-weight: 500;
+  font-size: 2.6cqi; letter-spacing: 0; text-transform: none;
+}
+.hb-book .hb-cast {
+  transform-origin: 0 50%;
+  transform: translateZ(0.04cqi);
+  background: linear-gradient(90deg, rgba(20, 34, 30, 0.5), rgba(20, 34, 30, 0.2) 40%, rgba(20, 34, 30, 0) 100%);
+}
+
+/* ---------- Tờ lót bìa (mặt trong bìa khi mở) ---------- */
+/* nằm trong khung bìa (cùng trục bản lề), ngay dưới mặt trong của bìa */
+.hb-book .hb-endleaf-pos {
+  position: absolute;
+  top: var(--hb-s); bottom: var(--hb-s); left: 0; right: var(--hb-s);
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--hb-c) / -2 - 0.16cqi));
+}
+.hb-book .hb-endleaf {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+}
+.hb-book .hb-endleaf__a,
+.hb-book .hb-endleaf__b {
+  inset: 0;
+  background-color: #113a33;
+  background-image:
+    linear-gradient(rgba(245, 241, 230, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 241, 230, 0.04) 1px, transparent 1px);
+  background-size: 5cqi 5cqi;
+}
+.hb-book .hb-endleaf__a { border-radius: 0 0.5cqi 0.5cqi 0; }
+.hb-book .hb-endleaf__b {
+  transform: rotateY(180deg);
+  border-radius: 0.5cqi 0 0 0.5cqi;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding: 0 7cqi 9cqi;
+  color: var(--hb-cream);
+}
+/* bóng gáy: phía bản lề nằm bên phải của mặt này khi bìa đã mở */
+.hb-book .hb-endleaf__b::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background:
+    linear-gradient(270deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.14) 5%, rgba(0, 0, 0, 0) 12%),
+    radial-gradient(120% 80% at 25% 15%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 62%);
+}
+/* khung chỉ mảnh in trên mặt trong bìa — giữ đường viền rõ trên cả nền kem lẫn nền rừng */
+.hb-book .hb-endleaf__b::after {
+  content: ""; position: absolute; inset: 4cqi 5cqi 4cqi 4cqi; z-index: -1; pointer-events: none;
+  border: 1px solid rgba(245, 241, 230, 0.16);
+  border-radius: 0.4cqi;
+}
+.hb-book .hb-endleaf__mark {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 2.4cqi;
+  margin: 0;
+  font-size: 2.05cqi; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+  text-align: center; white-space: nowrap;
+  opacity: 0.82;
+}
+.hb-book .hb-endleaf__mark .hb-split { margin: 0; width: 9cqi; height: 0.55cqi; }
+
+/* ---------- Bìa trước ---------- */
+.hb-book .hb-cover-pos {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--hb-t) / 2 - var(--hb-c) / 2));
+}
+.hb-book .hb-cover {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+}
+.hb-book .hb-cover__back {
+  inset: 0;
+  border-radius: 1cqi 0.5cqi 0.5cqi 1cqi;
+  transform: translateZ(calc(var(--hb-c) / -2)) rotateY(180deg);
+  background: #0b2925;
+  box-shadow: inset 0 0 0 1px rgba(245, 241, 230, 0.12);
+}
+/* cạnh bìa trước: dày (C - 2e), lùi ra ngoài e — không chạm mép mặt bìa */
+.hb-book .hb-cover__edge--r {
+  top: 0; height: 100%; left: calc(100% + var(--hb-e));
+  width: calc(var(--hb-c) - 2 * var(--hb-e)); margin-left: calc((var(--hb-c) - 2 * var(--hb-e)) / -2);
+  transform: rotateY(90deg);
+  background: #d8cfba;
+}
+.hb-book .hb-cover__edge--t,
+.hb-book .hb-cover__edge--b {
+  left: 0; width: 100%;
+  height: calc(var(--hb-c) - 2 * var(--hb-e)); margin-top: calc((var(--hb-c) - 2 * var(--hb-e)) / -2);
+}
+.hb-book .hb-cover__edge--t { top: calc(-1 * var(--hb-e)); transform: rotateX(90deg); background: #ece5d3; }
+.hb-book .hb-cover__edge--b { top: calc(100% + var(--hb-e)); transform: rotateX(-90deg); background: #cdc3ac; }
+
+.hb-book .hb-cover__front {
+  inset: 0;
+  transform: translateZ(calc(var(--hb-c) / 2));
+  border-radius: 0.5cqi 1cqi 1cqi 0.5cqi;
+  display: flex; flex-direction: column;
+  padding: 7.2cqi 7cqi 6.6cqi 9.4cqi;
+  color: var(--hb-forest);
+  background-color: var(--hb-cream);
+  background-image:
+    linear-gradient(rgba(23, 76, 67, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 76, 67, 0.075) 1px, transparent 1px);
+  background-size: 4.8cqi 4.8cqi;
+  background-position: 2cqi 1.6cqi;
+}
+/* giấy: hạt nhiễu + nếp gấp bản lề + đổ sẫm phía gáy */
+.hb-book .hb-cover__front::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background-image: var(--noise, none);
+  opacity: 0.16;
+}
+.hb-book .hb-cover__front::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 5cqi; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(38, 51, 45, 0.16), rgba(38, 51, 45, 0) 38%),
+    linear-gradient(90deg, transparent 3.3cqi, rgba(38, 51, 45, 0.12) 3.3cqi, rgba(38, 51, 45, 0.12) 3.55cqi, rgba(255, 255, 255, 0.55) 3.55cqi, rgba(255, 255, 255, 0.55) 3.85cqi, transparent 3.85cqi);
+}
+
+.hb-book .hb-kicker {
+  margin: 0;
+  display: flex; align-items: center; gap: 1.3cqi;
+  font-size: 2.2cqi; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--hb-forest);
+}
+.hb-book .hb-kicker i {
+  font-family: var(--hb-serif); font-style: italic; font-weight: 500;
+  font-size: 1.35em; letter-spacing: 0; color: var(--hb-beige);
+}
+.hb-book .hb-cover__front .hb-split { width: 27cqi; height: 0.85cqi; margin-top: 2.6cqi; }
+
+.hb-book .hb-logo {
+  margin: 4.6cqi 0 0 -0.6cqi;
+  font-size: 27.5cqi; font-weight: 800; line-height: 0.8; letter-spacing: -0.065em;
+  color: var(--hb-forest);
+}
+.hb-book .hb-logo span { display: block; }
+.hb-book .hb-logo span + span { margin-top: 0.06em; }
+
+.hb-book .hb-tagline {
+  margin: 4.4cqi 0 0;
+  max-width: 44cqi;
+  font-size: 3.55cqi; font-weight: 500; line-height: 1.32; letter-spacing: -0.005em;
+  color: var(--hb-ink);
+}
+.hb-book .hb-tagline em {
+  font-family: var(--hb-serif); font-style: italic; font-weight: 500;
+  color: var(--hb-forest);
+}
+.hb-book .hb-scribble {
+  display: block;
+  width: 26cqi; height: auto; margin-top: 1.2cqi;
+  fill: none; stroke: var(--hb-sun); stroke-width: 3.2; stroke-linecap: round;
+  overflow: visible;
+}
+.hb-book .hb-doodle {
+  position: absolute;
+  fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  overflow: visible;
+}
+.hb-book .hb-doodle--sun { left: 9.4cqi; top: 95cqi; width: 8cqi; height: 8cqi; stroke: #d9ad25; }
+.hb-book .hb-doodle--drop { left: 20cqi; top: 95.6cqi; width: 6cqi; height: 7.4cqi; stroke: #3f8aa1; }
+.hb-book .hb-doodle--arrow { left: 28.5cqi; top: 104.5cqi; width: 14cqi; height: auto; stroke: var(--hb-forest); opacity: 0.7; }
+
+/* Polaroid + băng dính */
+.hb-book .hb-polaroid {
+  position: absolute;
+  right: 6.2cqi; top: 79cqi;
+  width: 45cqi;
+  margin: 0;
+  padding: 2.2cqi 2.2cqi 0;
+  background: #fffdf7;
+  border-radius: 0.3cqi;
+  transform: rotate(3.4deg);
+  box-shadow:
+    0 0.25cqi 0.5cqi rgba(38, 51, 45, 0.16),
+    0 1.6cqi 3cqi -0.6cqi rgba(38, 51, 45, 0.24);
+}
+.hb-book .hb-polaroid__photo {
+  position: relative;
+  display: grid; place-items: center;
+  aspect-ratio: 1.2;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 75% at 40% 30%, #f1f6f2, rgba(241, 246, 242, 0) 70%),
+    linear-gradient(160deg, #e3eee7, #c9dccf);
+}
+.hb-book .hb-polaroid__photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(38, 51, 45, 0.08), inset 0 0 4cqi rgba(23, 76, 67, 0.12);
+}
+.hb-book .hb-polaroid__photo img {
+  display: block;
+  width: 122%; max-width: none; height: auto;
+  margin-top: 3%;
+  pointer-events: none;
+}
+.hb-book .hb-polaroid figcaption {
+  padding: 1.7cqi 0 2.3cqi;
+  font-family: var(--hb-serif); font-style: italic; font-weight: 500;
+  font-size: 2.35cqi; line-height: 1.2; text-align: center;
+  color: rgba(38, 51, 45, 0.78);
+}
+.hb-book .hb-tape {
+  position: absolute; left: 50%; top: -2.4cqi;
+  width: 16cqi; height: 4.8cqi; margin-left: -8cqi;
+  transform: rotate(-5deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0 0.6cqi, rgba(255, 255, 255, 0) 0.6cqi 1.5cqi),
+    rgba(214, 194, 158, 0.72);
+  clip-path: polygon(0 6%, 4% 0, 8% 9%, 12% 0, 88% 0, 92% 8%, 96% 0, 100% 7%, 100% 93%, 96% 100%, 92% 91%, 88% 100%, 12% 100%, 8% 92%, 4% 100%, 0 94%);
+  box-shadow: 0 0.2cqi 0.4cqi rgba(38, 51, 45, 0.1);
+}
+
+.hb-book .hb-cover__foot {
+  margin-top: auto;
+  padding-top: 2.4cqi;
+  border-top: 1px solid rgba(23, 76, 67, 0.28);
+}
+.hb-book .hb-authors {
+  margin: 0;
+  font-size: 2.85cqi; font-weight: 600; letter-spacing: 0.005em;
+  color: var(--hb-ink);
+}
+.hb-book .hb-authors b { font-weight: 600; color: var(--hb-sun); margin: 0 0.5em; }
+.hb-book .hb-school {
+  margin: 0.9cqi 0 0;
+  font-size: 1.95cqi; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--hb-forest); opacity: 0.82;
+}
+.hb-book .hb-school i { font-style: normal; color: var(--hb-beige); margin: 0 0.35em; }
+
+/* Ánh phản chiếu chạy theo góc nghiêng */
+.hb-book .hb-sheen {
+  /* elip mềm, xoay chéo — JS chỉ dịch/xoay nhẹ trong biên độ nhỏ nên luôn nằm trong bìa */
+  position: absolute; left: 6%; top: 12%; width: 88%; height: 46%;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.26) 38%,
+    rgba(255, 253, 245, 0.08) 66%,
+    rgba(255, 253, 245, 0) 84%);
+  transform-origin: 50% 50%;
+}
+.hb-book .hb-ovl--front,
+.hb-book .hb-ovl--back,
+.hb-book .hb-ovl--ea,
+.hb-book .hb-ovl--eb { background: #0b1d19; }
+.hb-book .hb-ovl--front { border-radius: 0.5cqi 1cqi 1cqi 0.5cqi; transform: translateZ(calc(var(--hb-c) / 2 + 0.04cqi)); }
+.hb-book .hb-ovl--back { border-radius: 1cqi 0.5cqi 0.5cqi 1cqi; transform: translateZ(calc(var(--hb-c) / -2 - 0.04cqi)) rotateY(180deg); }
+.hb-book .hb-ovl--ea { border-radius: 0 0.5cqi 0.5cqi 0; transform: translateZ(0.04cqi); }
+.hb-book .hb-ovl--eb { border-radius: 0.5cqi 0 0 0.5cqi; transform: rotateY(180deg) translateZ(0.04cqi); }
+
+/* ---------- Nút bật/tắt (bàn phím + trình đọc màn hình) ---------- */
+.hb-book .hb-toggle {
+  position: absolute; inset: 0; z-index: 2;
+  margin: 0; padding: 0; border: 0;
+  background: transparent; color: inherit;
+  border-radius: 1.4cqi;
+  cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+.hb-book .hb-toggle:focus { outline: none; }
+.hb-book .hb-toggle:focus-visible {
+  outline: 3px solid var(--hb-sun);
+  outline-offset: 7px;
+  box-shadow: 0 0 0 4px rgba(23, 76, 67, 0.9);
+}

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLIMASOLE — Lab sơ đồ động</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --c-forest: #174C43;
+      --c-cream: #F5F1E6;
+      --c-sun: #EBC64B;
+      --c-rain: #76B6C9;
+      --c-beige: #B89A76;
+      --c-sage: #DDE9E1;
+      --c-ink: #26332D;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      color: var(--c-ink);
+      background: var(--c-cream);
+      line-height: 1.5;
+    }
+    header.lab {
+      padding: 40px 16px 28px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    header.lab p { margin: 0; max-width: 60ch; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--c-forest);
+      opacity: .8;
+      margin: 0 0 6px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 0 0 12px; color: var(--c-forest); letter-spacing: -.01em; }
+    h2 { font-size: clamp(22px, 3.4vw, 30px); line-height: 1.2; margin: 0 0 8px; color: var(--c-forest); }
+    section.demo { padding: 48px 16px 56px; }
+    section.demo[data-bg="cream"] { background: var(--c-cream); }
+    section.demo[data-bg="sage"] { background: var(--c-sage); }
+    section.demo[data-bg="sun"] { background: var(--c-sun); }
+    section.demo[data-bg="rain"] { background: var(--c-rain); }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .lead { margin: 0 0 18px; max-width: 62ch; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center;
+      margin: 0 0 18px;
+      font-size: 14px;
+    }
+    .controls button, .controls select {
+      font: inherit; font-size: 14px; font-weight: 500;
+      color: var(--c-ink);
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(38,51,45,.25);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+    .controls button[aria-pressed="true"] { background: var(--c-forest); color: var(--c-cream); border-color: var(--c-forest); }
+    .controls .seg { display: inline-flex; gap: 4px; }
+    .controls label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+    .controls input[type="range"] { width: 160px; accent-color: var(--c-forest); }
+    .controls input[type="checkbox"] { accent-color: var(--c-forest); width: 16px; height: 16px; }
+    .figure { width: 100%; margin: 0 auto; transition: max-width .3s ease; }
+    .figure[data-width="640"] { max-width: 640px; }
+    .figure[data-width="340"] { max-width: 340px; }
+    .caption { margin: 14px auto 0; font-size: 15px; max-width: 62ch; min-height: 1.5em; text-align: center; }
+    .stage-readout { font-variant-numeric: tabular-nums; font-size: 13px; opacity: .75; min-width: 7ch; }
+    footer { padding: 28px 16px 48px; text-align: center; font-size: 13px; opacity: .7; }
+  </style>
+</head>
+<body>
+  <header class="lab">
+    <p class="eyebrow">CLIMASOLE · Lab</p>
+    <h1>Sơ đồ động — kiểm thử thành phần</h1>
+    <p>Mỗi sơ đồ là một module SVG độc lập điều khiển bằng GSAP. Thử phát/tạm dừng, kéo thanh tiến trình (scrub), bật chế độ giảm chuyển động và đổi bề rộng khung.</p>
+  </header>
+
+  <section class="demo" data-bg="cream" data-demo="attachment">
+    <div class="wrap">
+      <p class="eyebrow">01 · attachment.js</p>
+      <h2>Cơ chế gắn lớp chức năng</h2>
+      <p class="lead">Mặt cắt ba lớp: lớp tiếp xúc, lớp chức năng (tháo lắp được) và đế nền dùng lại.</p>
+      <div class="controls">
+        <span class="seg" role="group" aria-label="Phương án gắn">
+          <button type="button" data-variant="pocket" aria-pressed="true">Túi vải ôm mép</button>
+          <button type="button" data-variant="groove" aria-pressed="false">Rãnh giữ cơ học</button>
+        </span>
+      </div>
+      <div class="figure" data-mount></div>
+      <p class="caption" data-caption></p>
+    </div>
+  </section>
+
+  <section class="demo" data-bg="sage" data-demo="air">
+    <div class="wrap">
+      <p class="eyebrow">02 · air-exchange.js</p>
+      <h2>Nguyên lý trao đổi khí</h2>
+      <p class="lead">AIR MODE: khi bước chân nén, không khí trong các khoang rỗng được đẩy ra theo kênh; khi nhấc chân, cấu trúc hồi phục và kéo không khí mới vào.</p>
+      <div class="controls"></div>
+      <div class="figure" data-mount></div>
+    </div>
+  </section>
+
+  <section class="demo" data-bg="sun" data-demo="moisture">
+    <div class="wrap">
+      <p class="eyebrow">03 · moisture-stages.js</p>
+      <h2>Hút ẩm không đồng nghĩa với giữ chân khô</h2>
+      <p class="lead">DRY MODE: tiếp nhận, phân bố và lưu giữ, rồi giải phóng độ ẩm khi lớp chức năng được tháo ra phơi khô.</p>
+      <div class="controls"></div>
+      <div class="figure" data-mount></div>
+    </div>
+  </section>
+
+  <section class="demo" data-bg="rain" data-demo="micro">
+    <div class="wrap">
+      <p class="eyebrow">04 · microclimate.js</p>
+      <h2>Vi khí hậu bên trong giày</h2>
+      <p class="lead">Nhiệt độ, độ ẩm, mồ hôi và lưu thông không khí cùng tạo nên môi trường bên trong một chiếc giày kín.</p>
+      <div class="controls"></div>
+      <div class="figure" data-mount></div>
+    </div>
+  </section>
+
+  <footer>CLIMASOLE — bản thử nghiệm nội bộ, không dùng cho trang chính.</footer>
+
+  <script src="../vendor/gsap/gsap.min.js"></script>
+  <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="../vendor/gsap/DrawSVGPlugin.min.js"></script>
+  <script src="../vendor/gsap/MorphSVGPlugin.min.js"></script>
+  <script src="../vendor/gsap/MotionPathPlugin.min.js"></script>
+  <script src="../vendor/gsap/CustomEase.min.js"></script>
+  <script src="../vendor/gsap/SplitText.min.js"></script>
+  <script type="module">
+    import { mountAttachmentDiagram, ATTACHMENT_CAPTIONS } from '../js/diagrams/attachment.js';
+    import { mountAirExchange } from '../js/diagrams/air-exchange.js';
+    import { mountMoistureStages } from '../js/diagrams/moisture-stages.js';
+    import { mountMicroclimate } from '../js/diagrams/microclimate.js';
+
+    const STAGE_NAMES = ['01 Tiếp nhận', '02 Phân bố', '03 Giải phóng'];
+
+    function setupDemo(name, mountFn, { extraOpts = {}, onMount } = {}) {
+      const section = document.querySelector(`[data-demo="${name}"]`);
+      const mountEl = section.querySelector('[data-mount]');
+      const controls = section.querySelector('.controls');
+      const state = { reducedMotion: false, scrub: false, playing: true, ...extraOpts };
+      let api = null;
+
+      const playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      const range = Object.assign(document.createElement('input'), { type: 'range', min: 0, max: 1, step: 0.001, value: 0 });
+      range.setAttribute('aria-label', 'Tiến trình');
+      const rangeLabel = document.createElement('label');
+      rangeLabel.append('Tiến trình', range);
+      const readout = document.createElement('span');
+      readout.className = 'stage-readout';
+      const mkCheck = (text, key) => {
+        const l = document.createElement('label');
+        const c = Object.assign(document.createElement('input'), { type: 'checkbox' });
+        c.addEventListener('change', () => { state[key] = c.checked; remount(); });
+        l.append(c, text);
+        return l;
+      };
+      const widthSel = document.createElement('select');
+      widthSel.setAttribute('aria-label', 'Bề rộng khung');
+      [['auto', 'Khung: tự động'], ['640', 'Khung: 640px'], ['340', 'Khung: 340px']].forEach(([v, t]) => widthSel.add(new Option(t, v)));
+      widthSel.addEventListener('change', () => {
+        mountEl.dataset.width = widthSel.value;
+        // ResizeObserver tự xử lý; gọi thêm refresh() sau transition cho chắc.
+        setTimeout(() => api && api.refresh && api.refresh(), 360);
+      });
+
+      controls.append(playBtn, rangeLabel, readout, mkCheck('Scrub', 'scrub'), mkCheck('Giảm chuyển động', 'reducedMotion'), widthSel);
+
+      const refreshPlay = () => {
+        const off = state.reducedMotion;
+        playBtn.disabled = off;
+        range.disabled = off;
+        playBtn.textContent = state.playing && !off ? 'Tạm dừng' : 'Phát';
+        playBtn.setAttribute('aria-pressed', String(state.playing && !off));
+      };
+
+      function remount() {
+        if (api) api.destroy();
+        state.playing = !state.scrub && !state.reducedMotion;
+        api = mountFn(mountEl, {
+          ...state.mountOpts,
+          reducedMotion: state.reducedMotion,
+          scrub: state.scrub,
+          autoplay: true,
+          onStageChange: (i) => { readout.textContent = STAGE_NAMES[i] || ''; },
+        });
+        if (state.scrub) api.setProgress(Number(range.value));
+        refreshPlay();
+        if (onMount) onMount(api, state);
+      }
+
+      playBtn.addEventListener('click', () => {
+        if (state.playing) api.pause(); else api.play();
+        state.playing = !state.playing;
+        refreshPlay();
+      });
+      range.addEventListener('input', () => {
+        api.setProgress(Number(range.value));
+        state.playing = false;
+        refreshPlay();
+      });
+
+      remount();
+      return { get api() { return api; }, state, remount, section };
+    }
+
+    // 01 — Gắn lớp
+    const att = setupDemo('attachment', mountAttachmentDiagram, {
+      extraOpts: { mountOpts: { variant: 'pocket' } },
+      onMount: (api) => updateCaption(api.getVariant()),
+    });
+    function updateCaption(v) {
+      const section = document.querySelector('[data-demo="attachment"]');
+      section.querySelector('[data-caption]').textContent = ATTACHMENT_CAPTIONS[v];
+      section.querySelectorAll('[data-variant]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.variant === v)));
+    }
+    att.section.querySelectorAll('[data-variant]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const v = b.dataset.variant;
+        att.state.mountOpts = { variant: v };
+        att.api.setVariant(v);
+        updateCaption(v);
+      });
+    });
+
+    // 02 — Trao đổi khí
+    setupDemo('air', mountAirExchange);
+    // 03 — Ba giai đoạn ẩm
+    setupDemo('moisture', mountMoistureStages);
+    // 04 — Vi khí hậu
+    setupDemo('micro', mountMicroclimate);
+
+    window.__lab = { att };
+  </script>
+</body>
+</html>

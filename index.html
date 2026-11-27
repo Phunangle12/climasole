@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CLIMASOLE — Designed to Adapt | SOLEUTION</title>
+  <meta name="description" content="CLIMASOLE – Hệ thống lót giày mô-đun thích ứng khí hậu từ vật liệu có nguồn gốc thực vật. Một đế nền – Hai chế độ – Nhiều vòng đời. Dự án của đội SOLEUTION, Trường THPT FPT Đà Nẵng.">
+  <meta name="theme-color" content="#174C43">
+  <meta property="og:title" content="CLIMASOLE — Designed to Adapt">
+  <meta property="og:description" content="Một đế nền – Hai chế độ – Nhiều vòng đời. Hệ thống lót giày mô-đun thích ứng khí hậu.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/flipbook/san-pham-tong-the.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500;1,600&display=swap">
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sections-2.css">
+  <link rel="stylesheet" href="css/sections-3.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#kham-pha">Bỏ qua phần mở đầu</a>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__half preloader__half--l"></div>
+    <div class="preloader__half preloader__half--r"></div>
+    <div class="preloader__inner">
+      <svg class="preloader__mark" viewBox="0 0 400 220">
+        <path class="preloader__layer preloader__layer--3" data-outline transform="translate(0 60)"/>
+        <path class="preloader__layer preloader__layer--2" data-outline transform="translate(0 30)"/>
+        <path class="preloader__layer preloader__layer--1" data-outline/>
+      </svg>
+      <p class="preloader__brand"><span>CLIMASOLE</span></p>
+      <p class="preloader__tag">Designed to Adapt.</p>
+    </div>
+    <p class="preloader__count"><span data-count>0</span><small>%</small></p>
+  </div>
+
+  <!-- ============ CON TRỎ (chỉ máy tính) ============ -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+    <div class="cursor__dot"></div>
+  </div>
+
+  <!-- Sân khấu WebGL dùng chung: miếng lót 3D di chuyển theo từng khu vực -->
+  <canvas class="stage" aria-hidden="true"></canvas>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" data-nav>
+    <a class="nav__logo" href="#trang-chu" aria-label="CLIMASOLE — về đầu trang">
+      <svg class="nav__mark" viewBox="0 0 400 160" aria-hidden="true">
+        <path class="nav__mark-bg" data-outline/>
+        <path class="nav__mark-progress" data-outline/>
+      </svg>
+      <span class="nav__word">CLIMASOLE</span>
+    </a>
+    <nav class="nav__links" aria-label="Điều hướng chính">
+      <a href="#trang-chu" data-nav-link>Trang chủ</a>
+      <a href="#cau-chuyen" data-nav-link>Câu chuyện</a>
+      <a href="#kham-pha" data-nav-link>Khám phá sản phẩm</a>
+      <a href="#khoa-hoc" data-nav-link>Khoa học</a>
+      <a href="#tinh-moi" data-nav-link>Tính mới</a>
+      <a href="#khao-sat" data-nav-link>Khảo sát</a>
+      <a href="#gia-tri-xanh" data-nav-link>Giá trị xanh</a>
+      <a href="#cam-nang" data-nav-link>Cẩm nang</a>
+    </nav>
+    <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="sr-only">Mở menu</span><i></i><i></i>
+    </button>
+  </header>
+
+  <div class="menu" id="menu" aria-label="Menu" hidden>
+    <nav class="menu__links">
+      <a href="#trang-chu"><span>01</span>Trang chủ</a>
+      <a href="#cau-chuyen"><span>02</span>Câu chuyện</a>
+      <a href="#kham-pha"><span>03</span>Khám phá sản phẩm</a>
+      <a href="#khoa-hoc"><span>04</span>Khoa học</a>
+      <a href="#tinh-moi"><span>05</span>Tính mới</a>
+      <a href="#khao-sat"><span>06</span>Khảo sát</a>
+      <a href="#gia-tri-xanh"><span>07</span>Giá trị xanh</a>
+      <a href="#cam-nang"><span>08</span>Cẩm nang</a>
+    </nav>
+    <p class="menu__foot">SOLEUTION · THPT FPT Đà Nẵng</p>
+  </div>
+
+  <main id="main">
+    <!-- ======================================================
+         SECTION 01 — HERO
+         ====================================================== -->
+    <section class="hero" id="trang-chu" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__sun"></div>
+        <svg class="hero__rays" viewBox="-100 -100 200 200"><g data-rays></g></svg>
+        <div class="hero__rain-bg"></div>
+        <canvas class="hero__rain"></canvas>
+        <div class="hero__divider"></div>
+      </div>
+
+      <div class="hero__inner">
+        <p class="eyebrow hero__eyebrow" data-hero-fade>
+          <span>Green Innovation 2026</span><span class="dot"></span><span>Đội SOLEUTION</span>
+        </p>
+
+        <div class="hero__copy" data-depth="0.4">
+          <p class="hero__claim" data-hero-lines>Designed to <em>Adapt.</em></p>
+          <svg class="scribble hero__scribble" viewBox="0 0 320 24" aria-hidden="true">
+            <path d="M4 15c40-7 92-10 150-8 50 2 101 4 160-3" />
+          </svg>
+          <p class="hero__tagline" data-hero-lines>Một đế nền – Hai chế độ – Nhiều vòng đời.</p>
+          <p class="hero__desc" data-hero-lines>Hệ thống lót giày mô-đun thích ứng khí hậu, hướng đến sự thoải mái và thiết kế bền vững.</p>
+          <div class="hero__actions" data-hero-fade>
+            <a class="btn btn--primary" href="#kham-pha" data-magnetic>
+              <span>Khám phá sản phẩm</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#cam-nang" data-magnetic><span>Đọc cẩm nang</span></a>
+          </div>
+        </div>
+
+        <div class="hero__anchor insole-anchor" data-insole-anchor="hero" data-cursor="CLIMASOLE">
+          <img class="insole-poster" src="assets/img/insole-air.svg" alt="" width="1000" height="620" decoding="async">
+          <p class="concept-note">Hình minh họa thiết kế · Concept Visualization</p>
+        </div>
+
+        <button class="hero__tag hero__tag--air" type="button" data-mode-jump="air" data-depth="1.1">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.8M12 18.7v2.8M2.5 12h2.8M18.7 12h2.8M5.3 5.3l2 2M16.7 16.7l2 2M5.3 18.7l2-2M16.7 7.3l2-2"/></svg>
+          <span><b>AIR MODE</b><small>Mùa khô nóng</small></span>
+        </button>
+        <button class="hero__tag hero__tag--dry" type="button" data-mode-jump="dry" data-depth="0.8">
+          <span><b>DRY MODE</b><small>Mùa mưa ẩm</small></span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0zM12 12v6.5a2.2 2.2 0 0 1-4.4 0M12 3v1"/></svg>
+        </button>
+
+        <div class="badge hero__badge" role="img" aria-label="Concept Design — Giai đoạn thiết kế và phát triển nguyên mẫu">
+          <svg class="badge__ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="badge-circle" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
+            <text><textPath href="#badge-circle" textLength="486" lengthAdjust="spacing">CONCEPT DESIGN • GIAI ĐOẠN THIẾT KẾ VÀ PHÁT TRIỂN NGUYÊN MẪU •</textPath></text>
+          </svg>
+          <svg class="badge__core" viewBox="0 0 400 160" aria-hidden="true"><path data-outline/></svg>
+        </div>
+
+        <h1 class="hero__word" id="hero-title">CLIMASOLE</h1>
+
+        <a class="hero__scroll" href="#kham-pha" data-hero-fade>
+          <span>Cuộn để khám phá</span><i aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Dải chữ chạy: ba giá trị trung tâm -->
+    <div class="marquee" aria-label="Ba giá trị trung tâm: Thích ứng khí hậu, Tiện lợi trong sử dụng, Bền vững trong thiết kế">
+      <div class="marquee__track" aria-hidden="true">
+        <div class="marquee__group">
+          <span class="marquee__item">Thích ứng khí hậu <i class="star star--sun"></i></span>
+          <span class="marquee__item"><em>Designed to Adapt</em> <i class="star star--rain"></i></span>
+          <span class="marquee__item">Tiện lợi trong sử dụng <i class="star star--sun"></i></span>
+          <span class="marquee__item"><em>Một lớp thay đổi</em> <i class="star star--rain"></i></span>
+          <span class="marquee__item">Bền vững trong thiết kế <i class="star star--sun"></i></span>
+          <span class="marquee__item"><em>Nhiều vòng đời</em> <i class="star star--rain"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         SECTION 02 — ONE CITY, TWO SEASONS (Câu chuyện)
+         ====================================================== -->
+    <section class="story" id="cau-chuyen" aria-labelledby="story-title">
+      <div class="story__intro paper">
+        <p class="eyebrow"><span class="eyebrow__num">02</span> Lời mở đầu</p>
+        <p class="story__lead" data-split="lines">Một đôi giày có thể đồng hành cùng chúng ta suốt cả năm. Nhưng điều kiện bên trong đôi giày ấy không phải lúc nào cũng giống nhau. Vào mùa nắng, đôi chân cần sự thông thoáng. Khi mùa mưa đến, điều chúng ta quan tâm lại là độ ẩm và khả năng làm khô.</p>
+        <h2 class="story__question" id="story-title" data-scrub-words>Vậy tại sao chúng ta vẫn dùng <em>một cấu trúc miếng lót cố định</em> cho những nhu cầu khác nhau?</h2>
+      </div>
+
+      <div class="story__seasons" data-seasons>
+        <div class="story__fallback">
+          <div class="story__half story__half--dry">
+            <p class="story__season">Mùa khô</p>
+            <p>Thời tiết nóng khiến người mang giày trong thời gian dài dễ cảm thấy bí bách, đổ mồ hôi và khó chịu.</p>
+          </div>
+          <div class="story__half story__half--wet">
+            <p class="story__season">Mùa mưa</p>
+            <p>Độ ẩm cao và nước mưa có thể khiến giày bị ẩm, lâu khô và khó vệ sinh.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="story__outro paper">
+        <p data-split="lines">Đối với học sinh, đây là vấn đề rất gần gũi bởi giày được sử dụng trong nhiều giờ mỗi ngày — từ học tập đến sinh hoạt và di chuyển. Nhiều miếng lót thông thường có cấu trúc cố định, khó thay đổi chức năng theo thời tiết; khi một bộ phận xuống cấp, người dùng có thể phải thay mới toàn bộ miếng lót.</p>
+        <p class="story__punch" data-split="lines">CLIMASOLE được phát triển <em>từ chính những bất tiện đó.</em></p>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 03 — THE PROBLEM (Vi khí hậu trong giày)
+         ====================================================== -->
+    <section class="problem grid-paper" id="van-de" aria-labelledby="problem-title">
+      <div class="problem__inner">
+        <div class="problem__text">
+          <p class="eyebrow"><span class="eyebrow__num">03</span> The problem</p>
+          <h2 class="h2" id="problem-title" data-split="lines">Bên trong giày là <em>một vi khí hậu.</em></h2>
+          <p class="lead">Vấn đề không chỉ nằm ở mùi khó chịu. Bên trong giày tồn tại một môi trường vi khí hậu, bao gồm:</p>
+          <ul class="factors">
+            <li><span>01</span>Nhiệt độ</li>
+            <li><span>02</span>Độ ẩm</li>
+            <li><span>03</span>Sự lưu thông không khí</li>
+            <li><span>04</span>Mồ hôi và lượng nước tích tụ</li>
+            <li><span>05</span>Điều kiện tiếp xúc giữa bàn chân và vật liệu</li>
+          </ul>
+          <p class="small">Nếu chỉ xử lý mùi sau khi xuất hiện, tình trạng nóng, bí và ẩm trong lúc mang giày vẫn có thể tồn tại. Việc thay bỏ toàn bộ miếng lót khi chỉ một bộ phận xuống cấp cũng có thể gây lãng phí vật liệu.</p>
+        </div>
+        <figure class="problem__figure">
+          <div class="diagram" data-diagram="microclimate"></div>
+          <p class="concept-note">Minh họa nguyên lý</p>
+        </figure>
+      </div>
+      <blockquote class="problem__quote">
+        <p><span class="strike">Mùi khó chịu</span> chỉ là một biểu hiện. Vấn đề còn nằm ở <mark class="hl">điều kiện bên trong giày.</mark></p>
+      </blockquote>
+      <p class="problem__answer">CLIMASOLE hướng đến quản lý những điều kiện gây khó chịu <strong>ngay trong quá trình sử dụng</strong>, đồng thời tạo điều kiện thuận lợi cho việc làm khô, vệ sinh và bảo trì sau khi sử dụng.</p>
+    </section>
+
+    <!-- ======================================================
+         SECTION 04 — MEET CLIMASOLE
+         ====================================================== -->
+    <section class="meet" id="kham-pha" aria-labelledby="meet-title">
+      <div class="meet__inner">
+        <header class="meet__head">
+          <p class="eyebrow"><span class="eyebrow__num">04</span> Meet CLIMASOLE</p>
+          <h2 class="meet__name" id="meet-title" aria-label="CLIMASOLE — từ CLIMATE (khí hậu) và SOLE (đế giày)">
+            <span class="meet__word meet__word--a" aria-hidden="true"><span class="meet__base">CLIMA</span><span class="meet__drop">TE</span><small>khí hậu</small></span>
+            <span class="meet__word meet__word--b" aria-hidden="true"><span class="meet__base">SOLE</span><small>đế giày</small></span>
+          </h2>
+          <p class="lead">Hệ thống lót giày mô-đun thích ứng khí hậu từ vật liệu có nguồn gốc thực vật — <strong>không phải một đôi giày mới.</strong> Người dùng giữ đế nền, chỉ thay lớp chức năng ở giữa theo nhu cầu.</p>
+        </header>
+
+        <div class="meet__anchor insole-anchor" data-insole-anchor="meet" data-cursor="CLIMASOLE">
+          <img class="insole-poster" src="assets/img/insole-air.svg" alt="" width="1000" height="620" decoding="async" loading="lazy">
+          <p class="concept-note">Hình minh họa thiết kế</p>
+        </div>
+
+        <ul class="meet__numbers">
+          <li><b data-odo="1">1</b><span>đế nền<br>dùng chung</span></li>
+          <li><b data-odo="2">2</b><span>chế độ<br>AIR · DRY</span></li>
+          <li><b data-odo="3">3</b><span>lớp<br>cấu tạo</span></li>
+        </ul>
+
+        <div class="meet__foot">
+          <ul class="meet__values">
+            <li>Thích ứng khí hậu</li>
+            <li>Tiện lợi trong sử dụng</li>
+            <li>Bền vững trong thiết kế</li>
+          </ul>
+          <p class="meet__note">Không điện, không pin, không cảm biến — thích ứng thủ công bằng cách thay đổi cấu hình vật liệu.</p>
+        </div>
+      </div>
+
+      <figure class="meet__photo">
+        <img src="assets/img/flipbook/san-pham-tong-the.jpg" alt="Hình minh họa thiết kế: miếng lót CLIMASOLE hoàn chỉnh, lớp AIR MODE có lỗ thông khí và lớp DRY MODE chần trám, đặt cạnh một đôi giày" width="1100" height="619" loading="lazy" decoding="async">
+        <figcaption>Hình minh họa thiết kế · Concept Visualization</figcaption>
+      </figure>
+    </section>
+
+    <!-- ======================================================
+         SECTION 05 — EXPLORE THE ANATOMY
+         ====================================================== -->
+    <section class="anatomy grid-paper" id="cau-tao" aria-labelledby="anatomy-title">
+      <span class="bignum" aria-hidden="true">05</span>
+      <div class="anatomy__inner">
+        <div class="anatomy__intro">
+          <p class="eyebrow"><span class="eyebrow__num">05</span> Khám phá cấu tạo</p>
+          <h2 class="h2" id="anatomy-title" data-split="lines">Ba lớp. <em>Một hệ thống.</em></h2>
+          <p class="lead" data-split="lines">Lớp tiếp xúc, lớp chức năng và đế nền được thiết kế để phối hợp với nhau, nhưng có thể tách rời khi cần vệ sinh hoặc thay thế.</p>
+
+          <div class="anatomy__controls">
+            <button class="chip-btn" type="button" data-explode="1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Tách lớp
+            </button>
+            <button class="chip-btn" type="button" data-explode="0">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16M4 12h16M4 14h16"/></svg>Lắp lại
+            </button>
+            <button class="chip-btn chip-btn--line" type="button" data-attach-toggle aria-expanded="false" aria-controls="attach-panel">Cơ cấu tháo lắp</button>
+          </div>
+
+          <p class="anatomy__hint">
+            <svg class="scribble scribble--arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 30c14-16 34-22 60-16M56 6l10 8-12 6"/></svg>
+            <span>Kéo để xoay · Chạm vào từng lớp</span>
+          </p>
+
+          <div class="attach-panel" id="attach-panel" hidden>
+            <div class="seg" role="tablist" aria-label="Phương án liên kết">
+              <button type="button" role="tab" aria-selected="true" data-variant="pocket">Túi vải ôm mép</button>
+              <button type="button" role="tab" aria-selected="false" data-variant="groove">Rãnh giữ cơ học</button>
+            </div>
+            <div class="attach-panel__diagram" data-diagram="attachment"></div>
+            <p class="attach-panel__caption" data-attach-caption>Túi vải ôm mép — giữ lớp chức năng bằng phần vải bao quanh.</p>
+            <p class="small">Các lớp không dán chết vào nhau. Cơ cấu cụ thể sẽ được lựa chọn sau khi chế tạo và thử nghiệm nguyên mẫu.</p>
+          </div>
+        </div>
+
+        <div class="anatomy__anchor insole-anchor" data-insole-anchor="anatomy" data-cursor="Kéo để xoay">
+          <img class="insole-poster" src="assets/img/insole-air.svg" alt="" width="1000" height="620" decoding="async" loading="lazy">
+          <p class="concept-note">Hình minh họa thiết kế</p>
+        </div>
+
+        <div class="anatomy__side">
+          <ol class="layer-list" aria-label="Ba lớp cấu tạo">
+            <li>
+              <button class="layer-card" type="button" data-layer="comfort" aria-controls="detail-comfort">
+                <span class="layer-card__num">01</span>
+                <span class="layer-card__en">Comfort Layer</span>
+                <span class="layer-card__vi">Lớp tiếp xúc</span>
+                <span class="layer-card__mat">Cotton</span>
+              </button>
+            </li>
+            <li>
+              <button class="layer-card" type="button" data-layer="functional" aria-controls="detail-functional">
+                <span class="layer-card__num">02</span>
+                <span class="layer-card__en">Functional Layer</span>
+                <span class="layer-card__vi">Lớp chức năng <em class="pill">AIR / DRY</em></span>
+                <span class="layer-card__mat">Xơ dừa · Cellulose</span>
+              </button>
+            </li>
+            <li>
+              <button class="layer-card" type="button" data-layer="base" aria-controls="detail-base">
+                <span class="layer-card__num">03</span>
+                <span class="layer-card__en">Reusable Base</span>
+                <span class="layer-card__vi">Đế nền dùng chung</span>
+                <span class="layer-card__mat">Vật liệu đàn hồi (dự kiến EVA)</span>
+              </button>
+            </li>
+          </ol>
+
+          <div class="layer-details">
+            <article class="layer-detail" id="detail-comfort" data-layer-detail="comfort">
+              <button class="layer-detail__back" type="button" data-detail-close>← Ba lớp</button>
+              <p class="layer-detail__num">Lớp 01 — Comfort Layer</p>
+              <h3>Lớp tiếp xúc</h3>
+              <p>Lớp vải mềm nằm sát tất hoặc bàn chân. <strong>Vật liệu dự kiến: cotton.</strong></p>
+              <ul class="ticks">
+                <li>Tạo bề mặt tiếp xúc mềm mại.</li>
+                <li>Hướng đến sự thoải mái khi mang giày.</li>
+                <li>Có thể tháo rời để vệ sinh.</li>
+                <li>Hỗ trợ tiếp nhận và truyền độ ẩm xuống lớp chức năng.</li>
+              </ul>
+            </article>
+            <article class="layer-detail" id="detail-functional" data-layer-detail="functional">
+              <button class="layer-detail__back" type="button" data-detail-close>← Ba lớp</button>
+              <p class="layer-detail__num">Lớp 02 — Functional Layer</p>
+              <h3>Lớp chức năng có thể thay đổi</h3>
+              <p>Bộ phận quyết định sản phẩm đang ở AIR MODE hay DRY MODE. Người dùng chỉ lắp một lớp chức năng tại một thời điểm.</p>
+              <ul class="ticks">
+                <li><strong>AIR MODE:</strong> ưu tiên khoảng rỗng, rãnh và khả năng thông thoáng.</li>
+                <li><strong>DRY MODE:</strong> ưu tiên tiếp nhận, phân bố độ ẩm và tháo rời để làm khô.</li>
+                <li>Vật liệu định hướng nghiên cứu: xơ dừa và cellulose.</li>
+              </ul>
+              <a class="text-link" href="#che-do">Xem hai chế độ <span aria-hidden="true">↓</span></a>
+            </article>
+            <article class="layer-detail" id="detail-base" data-layer-detail="base">
+              <button class="layer-detail__back" type="button" data-detail-close>← Ba lớp</button>
+              <p class="layer-detail__num">Lớp 03 — Reusable Base</p>
+              <h3>Đế nền dùng chung</h3>
+              <p>Vật liệu dự kiến khảo sát: vật liệu nền đàn hồi, chẳng hạn EVA.</p>
+              <ul class="ticks">
+                <li>Giữ hình dạng tổng thể của miếng lót.</li>
+                <li>Nâng đỡ các lớp phía trên.</li>
+                <li>Hỗ trợ cố định lớp chức năng.</li>
+                <li>Được giữ lại khi người dùng chuyển đổi chế độ.</li>
+                <li>Hướng đến sử dụng lâu dài.</li>
+              </ul>
+              <p class="note">Đế nền không phải bộ phận thay mới mỗi khi thời tiết thay đổi.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+      <svg class="anatomy__lines" aria-hidden="true">
+        <path data-line="comfort"/><path data-line="functional"/><path data-line="base"/>
+        <circle data-dot="comfort" r="4"/><circle data-dot="functional" r="4"/><circle data-dot="base" r="4"/>
+      </svg>
+    </section>
+
+    <!-- ======================================================
+         SECTION 06 — SWITCH YOUR MODE
+         ====================================================== -->
+    <section class="modes" id="che-do" data-mode="air" aria-labelledby="modes-title">
+      <div class="modes__bg modes__bg--air" aria-hidden="true"><svg class="modes__rays" viewBox="-100 -100 200 200"><g data-rays></g></svg></div>
+      <div class="modes__bg modes__bg--dry" aria-hidden="true"><div class="modes__drizzle"></div></div>
+
+      <div class="modes__inner">
+        <header class="modes__head">
+          <p class="eyebrow"><span class="eyebrow__num">06</span> Switch your mode</p>
+          <h2 class="h2" id="modes-title" data-split="lines">Một đế nền. <em>Hai chế độ.</em></h2>
+          <p class="lead modes__lead">Muốn chuyển chức năng, người dùng không thay cả miếng lót mà chỉ thay lớp chức năng ở giữa. Không điện, không pin, không cảm biến — thích ứng bằng cấu hình vật liệu.</p>
+
+          <div class="mode-switch" role="group" aria-label="Chọn chế độ">
+            <span class="mode-switch__knob" aria-hidden="true">
+              <svg class="mode-switch__icon" viewBox="0 0 24 24"><path data-morph d="M12 7.6a4.4 4.4 0 1 1 0 8.8a4.4 4.4 0 1 1 0-8.8zM12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></svg>
+            </span>
+            <button class="mode-switch__btn" type="button" data-mode-btn="air" aria-pressed="true">
+              <span class="mode-switch__label">AIR MODE</span><small>Mùa khô</small>
+            </button>
+            <button class="mode-switch__btn" type="button" data-mode-btn="dry" aria-pressed="false">
+              <span class="mode-switch__label">DRY MODE</span><small>Mùa mưa</small>
+            </button>
+          </div>
+        </header>
+
+        <div class="modes__body">
+          <div class="modes__anchor insole-anchor" data-insole-anchor="modes" data-cursor="CLIMASOLE">
+            <img class="insole-poster" src="assets/img/insole-air.svg" alt="" width="1000" height="620" decoding="async" loading="lazy"
+                 data-poster-air="assets/img/insole-air.svg" data-poster-dry="assets/img/insole-dry.svg">
+            <p class="concept-note">Hình minh họa thiết kế</p>
+          </div>
+
+          <div class="modes__panels">
+            <article class="mode-panel" data-panel="air" aria-label="AIR MODE">
+              <p class="mode-panel__kicker" data-panel-item>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.8M12 18.7v2.8M2.5 12h2.8M18.7 12h2.8M5.3 5.3l2 2M16.7 16.7l2 2M5.3 18.7l2-2M16.7 7.3l2-2"/></svg>
+                AIR MODE · Mùa khô nóng
+              </p>
+              <h3 class="mode-panel__title" data-panel-item>Khoa học của <em>sự thông thoáng</em></h3>
+              <p class="mode-panel__text" data-panel-item>Khi mang giày trong thời gian dài, nhiệt và mồ hôi có thể tích tụ trong không gian tương đối kín. AIR MODE ưu tiên cấu trúc có các khoảng rỗng và rãnh, nhằm nghiên cứu khả năng hỗ trợ lưu thông không khí và giải phóng hơi ẩm.</p>
+              <div class="material-chip" data-panel-item>
+                <span class="material-chip__swatch material-chip__swatch--coir" aria-hidden="true"></span>
+                <p><strong>Xơ dừa</strong> — cấu trúc dạng sợi. Khi được bố trí phù hợp, khoảng trống giữa các sợi có thể tạo đường lưu thông không khí.</p>
+              </div>
+              <ul class="goals" data-panel-item>
+                <li>Hỗ trợ sự thông thoáng</li>
+                <li>Hạn chế tích tụ hơi ẩm</li>
+                <li>Hướng đến giảm cảm giác bí bách</li>
+                <li>Duy trì sự thoải mái khi mang giày</li>
+              </ul>
+              <p class="mode-panel__note" data-panel-item>Cơ chế thụ động — không quạt, không điện.</p>
+            </article>
+
+            <article class="mode-panel" data-panel="dry" aria-label="DRY MODE">
+              <p class="mode-panel__kicker" data-panel-item>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0zM12 12v6.5a2.2 2.2 0 0 1-4.4 0M12 3v1"/></svg>
+                DRY MODE · Mùa mưa ẩm
+              </p>
+              <h3 class="mode-panel__title" data-panel-item>Khoa học của <em>việc quản lý độ ẩm</em></h3>
+              <p class="mode-panel__text" data-panel-item>Khi giày bị ẩm, nước có thể tích tụ trong miếng lót và gây khó chịu. DRY MODE hướng đến tiếp nhận một lượng ẩm nhất định, phân bố độ ẩm trong cấu trúc vật liệu và cho phép tháo rời lớp chức năng để làm khô sau khi sử dụng.</p>
+              <div class="material-chip" data-panel-item>
+                <span class="material-chip__swatch material-chip__swatch--cellulose" aria-hidden="true"></span>
+                <p><strong>Cellulose</strong> — có các nhóm hydroxyl (–OH) có khả năng tương tác với phân tử nước thông qua liên kết hydro.</p>
+              </div>
+              <ul class="goals" data-panel-item>
+                <li>Hỗ trợ tiếp nhận độ ẩm</li>
+                <li>Hạn chế ẩm tồn tại trên bề mặt tiếp xúc trong điều kiện phù hợp</li>
+                <li>Thuận tiện tháo rời để làm khô</li>
+                <li>Có thể vệ sinh, tái sử dụng khi đáp ứng yêu cầu kỹ thuật</li>
+              </ul>
+              <p class="mode-panel__note" data-panel-item>DRY MODE không phải là hệ thống chống thấm nước hoàn toàn.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="modes__strips">
+          <section class="strip" data-strip="air" aria-labelledby="strip-air-title">
+            <div class="strip__text">
+              <p class="eyebrow">Nguyên lý đề xuất</p>
+              <h3 class="strip__title" id="strip-air-title">Nguyên lý trao đổi khí</h3>
+              <p>Không khí và hơi ẩm có thể di chuyển qua các khoảng trống liên thông. Khi bàn chân chuyển động, sự nén và hồi phục của cấu trúc có thể hỗ trợ trao đổi khí.</p>
+              <p class="small">Mức độ trao đổi còn phụ thuộc độ thoáng của giày. Nhóm sẽ đánh giá khả năng giữ rãnh khi chịu lực và thoát ẩm trong điều kiện sử dụng.</p>
+            </div>
+            <div class="strip__figure">
+              <div class="diagram" data-diagram="air-exchange"></div>
+              <p class="concept-note">Minh họa nguyên lý đề xuất</p>
+            </div>
+          </section>
+
+          <section class="strip" data-strip="dry" aria-labelledby="strip-dry-title">
+            <div class="strip__text">
+              <p class="eyebrow">Nội dung khoa học quan trọng</p>
+              <h3 class="strip__title" id="strip-dry-title">Hút ẩm không đồng nghĩa với giữ chân khô</h3>
+              <p>Một vật liệu có thể hấp thụ rất nhiều nước, nhưng nếu giữ nước quá lâu, khó làm khô hoặc nhả nước trở lại khi bị nén, độ ẩm vẫn có thể tiếp xúc với bàn chân. Vì vậy CLIMASOLE quan tâm đến cả ba giai đoạn:</p>
+              <ol class="stages">
+                <li><span>01</span>Tiếp nhận độ ẩm</li>
+                <li><span>02</span>Phân bố và lưu giữ</li>
+                <li><span>03</span>Giải phóng độ ẩm</li>
+              </ol>
+            </div>
+            <div class="strip__figure">
+              <div class="diagram" data-diagram="moisture-stages"></div>
+              <p class="concept-note">Minh họa nguyên lý đề xuất</p>
+            </div>
+            <dl class="glossary">
+              <div><dt>Hút ẩm</dt><dd>Tiếp nhận và giữ nước.</dd></div>
+              <div><dt>Thoát ẩm</dt><dd>Nước hoặc hơi nước di chuyển ra khỏi vật liệu.</dd></div>
+              <div><dt>Chống thấm</dt><dd>Hạn chế nước xuyên qua.</dd></div>
+              <p class="glossary__note">CLIMASOLE tập trung vào hai quá trình đầu — DRY MODE không thay thế giày chống nước.</p>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 07 — MATERIAL LIBRARY (Khoa học vật liệu)
+         ====================================================== -->
+    <section class="materials" id="khoa-hoc" aria-labelledby="materials-title">
+      <div class="materials__pin">
+        <header class="materials__head">
+          <p class="eyebrow"><span class="eyebrow__num">07</span> Material library</p>
+          <h2 class="h2" id="materials-title">Mỗi vật liệu – <em>Một vai trò.</em></h2>
+          <p class="materials__intro">Nhóm không chọn vật liệu chỉ vì chúng có nguồn gốc tự nhiên. Mỗi loại được chọn cho một vai trò thiết kế riêng.</p>
+        </header>
+        <div class="materials__track">
+          <article class="mat mat--coir" data-mat="coir" aria-labelledby="mat-coir">
+            <div class="mat__visual">
+              <div class="mat__scene" data-scene="coir"></div>
+              <p class="mat__cap">Mô phỏng 3D cấu trúc sợi · minh họa</p>
+            </div>
+            <div class="mat__card">
+              <div class="mat__face mat__face--front">
+                <p class="mat__en">Coconut coir</p>
+                <h3 class="mat__name" id="mat-coir">Xơ dừa</h3>
+                <p class="mat__role"><span>Vai trò</span>Tạo cấu trúc</p>
+                <p>Vật liệu có nguồn gốc thực vật, có thể khai thác từ phụ phẩm của ngành chế biến dừa. Cấu trúc dạng sợi có thể tạo khoảng rỗng khi được bố trí phù hợp.</p>
+                <p class="mat__use"><b>Trong CLIMASOLE:</b> hỗ trợ thông thoáng và duy trì hình dạng lớp chức năng.</p>
+                <button class="mat__flip" type="button" data-flip aria-expanded="false">Khoa học vật liệu <span aria-hidden="true">↻</span></button>
+              </div>
+              <div class="mat__face mat__face--back">
+                <p class="mat__en">Lignocellulose</p>
+                <p>Xơ dừa chứa cellulose, hemicellulose và lignin. Cấu trúc sợi có thể tạo khoảng rỗng và hỗ trợ gia cường.</p>
+                <p>Nhóm dự kiến dùng xơ đã xử lý, tạo thành lớp phù hợp thay vì để sợi thô tiếp xúc trực tiếp với bàn chân.</p>
+                <button class="mat__flip" type="button" data-flip>← Quay lại</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="mat mat--cellulose" data-mat="cellulose" aria-labelledby="mat-cellulose">
+            <div class="mat__visual">
+              <div class="mat__scene" data-scene="cellulose"></div>
+              <ul class="mat__legend" data-legend-molecule></ul>
+              <p class="mat__cap">Mô hình phân tử minh họa · H gắn với C được lược bỏ</p>
+            </div>
+            <div class="mat__card">
+              <div class="mat__face mat__face--front">
+                <p class="mat__en">Cellulose</p>
+                <h3 class="mat__name" id="mat-cellulose">Cellulose</h3>
+                <p class="mat__role"><span>Vai trò</span>Quản lý độ ẩm</p>
+                <p>Polymer tự nhiên, thành phần quan trọng trong thành tế bào thực vật. Các nhóm hydroxyl (–OH) có khả năng tương tác với phân tử nước thông qua liên kết hydro.</p>
+                <p class="mat__use"><b>Trong CLIMASOLE:</b> vật liệu giàu cellulose được định hướng cho lớp chức năng DRY MODE.</p>
+                <button class="mat__flip" type="button" data-flip aria-expanded="false">Khoa học vật liệu <span aria-hidden="true">↻</span></button>
+              </div>
+              <div class="mat__face mat__face--back">
+                <p class="mat__en">Chuỗi glucose</p>
+                <p>Cellulose gồm các đơn vị glucose liên kết thành chuỗi. Tương tác giữa nhóm –OH và nước là cơ sở để nghiên cứu khả năng hấp thụ và phân bố độ ẩm.</p>
+                <p>Cellulose có thể khai thác từ nhiều nguồn thực vật. Khả năng giữ nước phụ thuộc cấu trúc tấm, độ dày và phương pháp xử lý.</p>
+                <button class="mat__flip" type="button" data-flip>← Quay lại</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="mat mat--cotton" data-mat="cotton" aria-labelledby="mat-cotton">
+            <div class="mat__visual">
+              <div class="mat__scene" data-scene="cotton"></div>
+              <p class="mat__cap">Mô phỏng 3D sợi vải · minh họa</p>
+            </div>
+            <div class="mat__card">
+              <div class="mat__face mat__face--front">
+                <p class="mat__en">Cotton</p>
+                <h3 class="mat__name" id="mat-cotton">Cotton</h3>
+                <p class="mat__role"><span>Vai trò</span>Bề mặt tiếp xúc</p>
+                <p>Sợi tự nhiên giàu cellulose, dễ gia công thành vải mềm. Nhóm chọn cotton cho lớp tiếp xúc với bàn chân, hướng đến sự mềm mại, dễ chịu và thuận tiện vệ sinh.</p>
+                <p class="mat__use"><b>Trong CLIMASOLE:</b> lớp tiếp xúc có thể tháo rời để giặt.</p>
+                <button class="mat__flip" type="button" data-flip aria-expanded="false">Khoa học vật liệu <span aria-hidden="true">↻</span></button>
+              </div>
+              <div class="mat__face mat__face--back">
+                <p class="mat__en">Cần đánh giá thêm</p>
+                <p>Cotton cũng tương tác với nước, nhưng mức độ phù hợp cần được đánh giá cùng tốc độ làm khô và độ bền.</p>
+                <p>Kiểu dệt, độ dày và cấu trúc vải sẽ được chọn theo yêu cầu về cảm giác tiếp xúc, vệ sinh và quản lý ẩm.</p>
+                <button class="mat__flip" type="button" data-flip>← Quay lại</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="mat mat--summary" aria-label="Tổng kết vật liệu">
+            <p class="mat__big">Mỗi vật liệu – Một vai trò.<br><em>Mỗi lớp – Một chức năng.</em></p>
+            <ul class="mat__map">
+              <li><b>Xơ dừa</b><span>tạo cấu trúc</span></li>
+              <li><b>Cellulose</b><span>quản lý độ ẩm</span></li>
+              <li><b>Cotton</b><span>bề mặt tiếp xúc</span></li>
+            </ul>
+            <p class="small">Thay vì phối trộn tất cả thành một hỗn hợp, CLIMASOLE bố trí từng vật liệu ở vị trí phù hợp với chức năng. Việc dùng cả ba loại là phương án thiết kế đề xuất, chưa phải công thức tối ưu đã được kiểm nghiệm; nhóm dự kiến so sánh mẫu đơn vật liệu và mẫu kết hợp.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 08 — HOW IT WORKS (Cách sử dụng)
+         ====================================================== -->
+    <section class="howto paper" id="cach-dung" aria-labelledby="howto-title">
+      <div class="howto__pin">
+        <header class="howto__head">
+          <p class="eyebrow"><span class="eyebrow__num">08</span> How it works</p>
+          <h2 class="h2" id="howto-title">Dùng CLIMASOLE <em>như thế nào?</em></h2>
+        </header>
+        <div class="howto__stage" data-howto>
+          <ol class="howto__fallback">
+            <li><b>01 Chọn chế độ</b> — Lựa chọn chế độ phù hợp với thời tiết.</li>
+            <li><b>02 Lắp lớp chức năng</b> — Đặt lớp chức năng tương ứng lên đế nền.</li>
+            <li><b>03 Lắp lớp tiếp xúc</b> — Lắp lớp tiếp xúc với bàn chân.</li>
+            <li><b>04 Mang giày</b> — Đặt miếng lót hoàn chỉnh vào giày và sử dụng như bình thường.</li>
+            <li><b>05 Tháo rời, vệ sinh, làm khô</b> — Sau khi sử dụng, tháo các lớp cần vệ sinh hoặc làm khô.</li>
+            <li><b>06 Lắp lại, tái sử dụng</b> — Chỉ lắp lại khi các bộ phận đã khô và sạch, rồi tiếp tục sử dụng.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- ======================================================
+         SECTION 09 — BEYOND A TRADITIONAL INSOLE (Tính mới)
+         ====================================================== -->
+    <section class="novelty" id="tinh-moi" aria-labelledby="novelty-title">
+      <header class="novelty__head">
+        <p class="eyebrow"><span class="eyebrow__num">09</span> Beyond a traditional insole</p>
+        <h2 class="h2" id="novelty-title" data-split="lines">Không chỉ là <em>một miếng lót giày.</em></h2>
+        <p class="lead" data-split="lines">Nếu chỉ thay một nguyên liệu thông thường bằng nguyên liệu tự nhiên, ta mới đổi được thành phần của sản phẩm. Điểm mới của CLIMASOLE nằm ở cách tổ chức những vật liệu quen thuộc thành một hệ thống có khả năng thay đổi và thích ứng.</p>
+      </header>
+
+      <div class="marquee marquee--light" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span class="marquee__item">Cấu trúc <i class="star star--sun"></i></span>
+            <span class="marquee__item"><em>Chức năng</em> <i class="star star--rain"></i></span>
+            <span class="marquee__item">Cách sử dụng <i class="star star--sun"></i></span>
+            <span class="marquee__item"><em>Khả năng bảo trì</em> <i class="star star--rain"></i></span>
+            <span class="marquee__item">Vòng đời sản phẩm <i class="star star--sun"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <ol class="novelty__stack" aria-label="Bảy điểm khác biệt">
+        <li class="ncard ncard--cream">
+          <span class="ncard__num" aria-hidden="true">01</span>
+          <div class="ncard__body">
+            <h3 class="ncard__title">Quản lý vi khí hậu, không chỉ xử lý mùi</h3>
+            <p>Nhiều giải pháp tập trung vào một biểu hiện như mùi hoặc độ ẩm. CLIMASOLE mở rộng sang nhiệt độ, độ ẩm, sự thông thoáng và trải nghiệm sử dụng — quản lý điều kiện gây khó chịu ngay trong lúc mang giày.</p>
+          </div>
+          <svg class="ncard__art" viewBox="0 0 120 120" aria-hidden="true"><path d="M40 18v52a14 14 0 1 0 12 0V18a6 6 0 0 0-12 0z"/><circle cx="46" cy="82" r="7"/><path d="M84 30c8 11 12 18 12 24a12 12 0 0 1-24 0c0-6 4-13 12-24z"/><path d="M64 92h40M70 102h28M58 82c10-4 30-4 46 0"/></svg>
+        </li>
+        <li class="ncard ncard--sage">
+          <span class="ncard__num" aria-hidden="true">02</span>
+          <div class="ncard__body">
+            <h3 class="ncard__title">Hai cấu hình thích ứng khí hậu</h3>
+            <p>AIR MODE cho ngày nắng nóng, DRY MODE cho ngày mưa ẩm — cùng một đế nền. Sản phẩm thích ứng thông qua cấu trúc, không cần hệ thống điện tử phức tạp.</p>
+          </div>
+          <svg class="ncard__art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="38" cy="50" r="13"/><path d="M38 24v6M38 70v6M12 50h6M58 50h6M20 32l4 4M52 64l4 4M20 68l4-4M52 36l4-4"/><path d="M66 60a22 22 0 0 1 44 0zM88 60v26a6 6 0 0 1-12 0"/><path d="M14 98h92" stroke-dasharray="4 6"/></svg>
+        </li>
+        <li class="ncard ncard--sun">
+          <span class="ncard__num" aria-hidden="true">03</span>
+          <div class="ncard__body">
+            <h3 class="ncard__title">Hoạt động trong và sau khi sử dụng</h3>
+            <p><strong>Trong khi mang giày:</strong> hướng đến sự thông thoáng và quản lý độ ẩm. <strong>Sau khi sử dụng:</strong> tháo rời các lớp để vệ sinh, làm khô và bảo trì.</p>
+          </div>
+          <svg class="ncard__art" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 88V78c0-7 5-11 13-12l26-5 11-16h13c2 10 8 16 18 19l16 4c7 2 10 7 10 13v7z"/><path d="M8 96h107"/><path d="M52 58l6 5M60 52l6 5M68 47l6 5"/><path d="M92 14a13 13 0 1 1-11 6"/><path d="M78 12l3 8 8-2"/></svg>
+        </li>
+        <li class="ncard ncard--rain">
+          <span class="ncard__num" aria-hidden="true">04</span>
+          <div class="ncard__body">
+            <h3 class="ncard__title">Mỗi vật liệu – Một vai trò</h3>
+            <p>Xơ dừa tạo cấu trúc, cellulose quản lý độ ẩm, cotton tối ưu bề mặt tiếp xúc. Vật liệu được bố trí đúng vị trí theo chức năng, thay vì phối trộn thành một hỗn hợp.</p>
+          </div>
+          <svg class="ncard__art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="24" cy="30" r="10"/><circle cx="24" cy="60" r="10"/><circle cx="24" cy="90" r="10"/><path d="M34 30h18M34 60h18M34 90h18"/><path d="M58 24c20-4 40-4 54 2v8c-14-6-34-6-54-2zM58 54c20-4 40-4 54 2v8c-14-6-34-6-54-2zM58 84c20-4 40-4 54 2v8c-14-6-34-6-54-2z"/></svg>
+        </li>
+        <li class="ncard ncard--cream">
+          <span class="ncard__num" aria-hidden="true">05</span>
+          <div class="ncard__body">
+            <h3 class="ncard__title">Mô-đun: tháo rời, thay thế, nâng cấp</h3>
+            <ul class="ncard__grid">
+              <li><b>Thích ứng</b>Đổi chức năng mà không thay toàn bộ sản phẩm.</li>
+              <li><b>Bảo trì</b>Tháo riêng từng lớp để vệ sinh và làm khô.</li>
+              <li><b>Thay thế</b>Giữ lại những bộ phận còn sử dụng tốt.</li>
+              <li><b>Nâng cấp</b>Nghiên cứu lớp chức năng mới mà không phải thiết kế lại toàn bộ.</li>
+            </ul>
+          </div>
+          <svg class="ncard__art" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 30c26-6 58-6 84 2v10c-26-8-58-8-84-2zM18 60c26-6 58-6 84 2v10c-26-8-58-8-84-2zM18 90c26-6 58-6 84 2v10c-26-8-58-8-84-2z"/><path d="M108 52l8 8-8 8M4 52l-0 0"/><path d="M110 60H92"/></svg>
+        </li>
+        <li class="ncard ncard--forest">
+          <span class="ncard__num" aria-hidden="true">06</span>
+          <div class="ncard__body">
+            <h3 class="ncard__title">Bền vững trong toàn bộ vòng đời</h3>
+            <p>CLIMASOLE hướng đến đổi mới đồng thời cấu trúc, chức năng, cách sử dụng, khả năng bảo trì và vòng đời sản phẩm — sáng tạo hệ thống thay vì chỉ sáng tạo nguyên liệu.</p>
+          </div>
+          <svg class="ncard__art" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 16a44 44 0 1 1-38 22"/><path d="M14 30l8 9 10-6"/><path d="M42 66c0-14 8-24 24-28-2 16-10 26-24 28zM42 66l14-16"/></svg>
+        </li>
+        <li class="ncard ncard--sage">
+          <span class="ncard__num" aria-hidden="true">07</span>
+          <div class="ncard__body">
+            <h3 class="ncard__title">Xuất phát từ nhu cầu địa phương</h3>
+            <p>Phát triển từ sự khác biệt giữa mùa khô nóng và mùa mưa ẩm tại Đà Nẵng, hướng đến nhu cầu mang giày thường xuyên của học sinh — thay vì một giải pháp môi trường chung chung.</p>
+          </div>
+          <svg class="ncard__art" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 104s-30-30-30-54a30 30 0 0 1 60 0c0 24-30 54-30 54z"/><circle cx="60" cy="50" r="11"/><path d="M14 104h92"/></svg>
+        </li>
+      </ol>
+
+      <div class="twovs" aria-labelledby="twovs-title">
+        <div class="twovs__text">
+          <p class="eyebrow">Câu hỏi thường gặp</p>
+          <h3 class="twovs__title" id="twovs-title">Tại sao không dùng hai miếng lót riêng biệt?</h3>
+          <p>Hai miếng lót hoàn chỉnh có thể cần hai phần đế nền riêng. CLIMASOLE hướng đến dùng chung <strong>một đế nền</strong> và chỉ thay lớp chức năng. Nếu đế nền đạt độ bền cần thiết, thiết kế này có tiềm năng:</p>
+          <ul class="ticks">
+            <li>Giảm lượng vật liệu trùng lặp.</li>
+            <li>Hạn chế việc thay bỏ toàn bộ sản phẩm.</li>
+            <li>Tối ưu chi phí sử dụng lâu dài.</li>
+            <li>Thuận tiện bảo trì từng bộ phận.</li>
+          </ul>
+          <p class="small">Đây là lợi thế về định hướng thiết kế, cần được kiểm chứng thông qua nguyên mẫu và đối chứng.</p>
+        </div>
+        <div class="twovs__visual" aria-hidden="true">
+          <figure class="twovs__col">
+            <div class="twovs__stack" data-stack="two">
+              <span class="sole sole--comfort"></span><span class="sole sole--air"></span><span class="sole sole--base sole--dup"></span>
+              <span class="twovs__gap"></span>
+              <span class="sole sole--comfort"></span><span class="sole sole--dry"></span><span class="sole sole--base sole--dup"></span>
+            </div>
+            <figcaption>Hai miếng lót riêng<br><b>= 2 đế nền</b></figcaption>
+          </figure>
+          <span class="twovs__vs">vs</span>
+          <figure class="twovs__col">
+            <div class="twovs__stack" data-stack="one">
+              <span class="sole sole--comfort"></span>
+              <span class="twovs__swap"><span class="sole sole--air"></span><span class="sole sole--dry"></span></span>
+              <span class="sole sole--base sole--keep"></span>
+            </div>
+            <figcaption>CLIMASOLE<br><b>= 1 đế nền dùng chung</b></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 10 — REAL NEEDS, REAL DATA (Khảo sát)
+         ====================================================== -->
+    <section class="survey grid-paper" id="khao-sat" aria-labelledby="survey-title">
+      <div class="survey__pin">
+        <header class="survey__head">
+          <p class="eyebrow"><span class="eyebrow__num">10</span> Real needs, real data</p>
+          <h2 class="h2" id="survey-title">Nhu cầu thật. <em>Dữ liệu thật.</em></h2>
+          <p class="survey__meta">Khảo sát qua Google Forms · <strong>23 người tham gia</strong> · mỗi chấm là một người</p>
+        </header>
+        <div class="survey__people" aria-hidden="true"></div>
+        <div class="survey__steps">
+          <div class="survey__step" data-count="23" data-tone="forest">
+            <p class="survey__big" data-odo="23">23</p>
+            <p class="survey__label">người tham gia khảo sát nhu cầu và mức độ tiếp nhận ý tưởng.</p>
+          </div>
+          <div class="survey__step" data-count="21" data-tone="sun">
+            <p class="survey__big" data-odo="91,3%">91,3%</p>
+            <p class="survey__label">quan tâm đến <strong>sự êm chân và thoải mái</strong> khi lựa chọn miếng lót giày.</p>
+            <p class="survey__n">21/23 người</p>
+          </div>
+          <div class="survey__step" data-count="18" data-tone="rain">
+            <p class="survey__big" data-odo="78,3%">78,3%</p>
+            <p class="survey__label">gặp tình trạng <strong>giày bị ướt và lâu khô</strong> vào mùa mưa.</p>
+            <p class="survey__n">18/23 người</p>
+          </div>
+          <div class="survey__step" data-count="14" data-tone="sun">
+            <p class="survey__big" data-odo="60,9%">60,9%</p>
+            <p class="survey__label">quan tâm đến <strong>sự thông thoáng</strong> và hạn chế bí nóng.</p>
+            <p class="survey__n">14/23 người</p>
+          </div>
+          <div class="survey__step" data-count="13" data-tone="rain">
+            <p class="survey__big" data-odo="56,5%">56,5%</p>
+            <p class="survey__label">gặp tình trạng <strong>miếng lót giày bị ẩm</strong>, gây khó chịu.</p>
+            <p class="survey__n">13/23 người</p>
+          </div>
+          <div class="survey__step" data-count="3" data-tone="forest">
+            <p class="survey__big" data-odo="13%">13%</p>
+            <p class="survey__label">chọn yếu tố <strong>thân thiện với môi trường</strong> trong nhóm tiêu chí được quan tâm nhất.</p>
+            <p class="survey__n">3/23 người</p>
+            <p class="survey__insight">Một sản phẩm xanh muốn được đón nhận không thể chỉ dựa vào thông điệp bảo vệ môi trường. Trước hết, sản phẩm cần hữu ích, thoải mái và phù hợp với nhu cầu sử dụng.</p>
+          </div>
+        </div>
+        <ol class="survey__ticks" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+      </div>
+
+      <div class="survey__more">
+        <div class="stats">
+          <article class="stat">
+            <p class="stat__num" data-odo="4,74/5">4,74/5</p>
+            <p class="stat__label">Điểm đánh giá hữu ích trung bình của ý tưởng.</p>
+          </article>
+          <article class="stat">
+            <p class="stat__num" data-odo="95,7%">95,7%</p>
+            <p class="stat__label">Đánh giá ý tưởng ở mức 4 hoặc 5 điểm.</p>
+          </article>
+          <article class="stat">
+            <p class="stat__num" data-odo="87%">87%</p>
+            <p class="stat__label">Rất sẵn sàng hoặc có thể cân nhắc sử dụng nếu sản phẩm được hoàn thiện và đáp ứng nhu cầu.</p>
+          </article>
+          <article class="stat">
+            <p class="stat__num" data-odo="52,2%">52,2%</p>
+            <p class="stat__label">Mang giày từ 3 giờ trở lên mỗi ngày (12/23 người).</p>
+          </article>
+        </div>
+
+        <div class="charts">
+          <figure class="chart chart--donut">
+            <figcaption class="chart__title">Mức độ quan tâm đến các tính năng</figcaption>
+            <div class="donut">
+              <svg class="donut__svg" viewBox="0 0 220 220" aria-hidden="true"><g data-donut></g></svg>
+              <div class="donut__center"><b data-donut-value>34,8%</b><span data-donut-label>DRY MODE</span></div>
+            </div>
+            <ul class="legend" data-legend>
+              <li data-slice="0" data-value="34,8%" data-n="8" data-color="#3f8aa1"><i></i>DRY MODE <span>34,8% · 8 người</span></li>
+              <li data-slice="1" data-value="26,1%" data-n="6" data-color="#EBC64B"><i></i>AIR MODE <span>26,1% · 6 người</span></li>
+              <li data-slice="2" data-value="21,7%" data-n="5" data-color="#174C43"><i></i>Khả năng thay thế từng lớp <span>21,7% · 5 người</span></li>
+              <li data-slice="3" data-value="17,4%" data-n="4" data-color="#B89A76"><i></i>Chưa quan tâm <span>17,4% · 4 người</span></li>
+            </ul>
+            <p class="chart__note">Sự quan tâm không chỉ tập trung vào một chức năng — cả ba giá trị cốt lõi đều được chọn.</p>
+          </figure>
+
+          <figure class="chart chart--bars">
+            <figcaption class="chart__title">Tiêu chí khi chọn miếng lót <small>(chọn nhiều đáp án)</small></figcaption>
+            <ul class="bars">
+              <li style="--v:21"><span class="bars__label">Êm chân, thoải mái</span><span class="bars__track"><i></i></span><span class="bars__n">21/23</span></li>
+              <li style="--v:14"><span class="bars__label">Thông thoáng</span><span class="bars__track"><i></i></span><span class="bars__n">14/23</span></li>
+              <li style="--v:12"><span class="bars__label">Độ bền</span><span class="bars__track"><i></i></span><span class="bars__n">12/23</span></li>
+              <li style="--v:12"><span class="bars__label">Giá phù hợp</span><span class="bars__track"><i></i></span><span class="bars__n">12/23</span></li>
+              <li style="--v:7"><span class="bars__label">Dễ vệ sinh, nhanh khô</span><span class="bars__track"><i></i></span><span class="bars__n">7/23</span></li>
+              <li style="--v:3"><span class="bars__label">Thân thiện môi trường</span><span class="bars__track"><i></i></span><span class="bars__n">3/23</span></li>
+            </ul>
+          </figure>
+
+          <figure class="chart chart--price">
+            <figcaption class="chart__title">Mức chi trả mong muốn</figcaption>
+            <p class="price__range">30.000 – dưới 80.000 đồng</p>
+            <p>Khoảng giá được hơn một nửa số người tham gia lựa chọn (13/23 người).</p>
+            <p class="chart__note">Đây là mức chi trả mong muốn của người khảo sát, <strong>không phải giá bán chính thức</strong>.</p>
+          </figure>
+        </div>
+
+        <p class="survey__source"><strong>Nguồn dữ liệu:</strong> Khảo sát CLIMASOLE của nhóm SOLEUTION, năm 2026, 23 người tham gia. Đây là khảo sát nhu cầu và mức độ tiếp nhận ý tưởng, không phải khảo sát trải nghiệm nguyên mẫu.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 11 — DESIGNED FOR A LONGER LIFE (Giá trị xanh)
+         ====================================================== -->
+    <section class="life paper" id="gia-tri-xanh" aria-labelledby="life-title">
+      <div class="life__inner">
+        <div class="life__intro">
+          <p class="eyebrow"><span class="eyebrow__num">11</span> Designed for a longer life</p>
+          <h2 class="h2" id="life-title" data-split="lines">Thiết kế cho <em>nhiều vòng đời.</em></h2>
+          <p class="lead">Một sản phẩm bền vững không chỉ được đánh giá qua nguyên liệu tạo thành, mà còn qua cách nó được sử dụng và thay thế.</p>
+          <p class="life__quote">“Thay phần cần thay – Giữ phần còn giá trị.”</p>
+          <ol class="levels">
+            <li><span>01</span><b>Vật liệu</b>Nghiên cứu nguồn nguyên liệu có nguồn gốc thực vật và phụ phẩm.</li>
+            <li><span>02</span><b>Cấu trúc</b>Có thể tháo rời, vệ sinh, bảo trì và thay thế từng bộ phận.</li>
+            <li><span>03</span><b>Vòng đời</b>Kéo dài thời gian sử dụng của đế nền, hạn chế loại bỏ bộ phận còn giá trị.</li>
+          </ol>
+          <p class="small">Mức giảm vật liệu thực tế sẽ được đánh giá dựa trên tuổi thọ, khối lượng vật liệu và số lần thay thế.</p>
+        </div>
+        <div class="life__ring" data-lifecycle>
+          <ol class="life__fallback">
+            <li><b>01 Sử dụng</b> — Chọn chế độ phù hợp với thời tiết và mang giày như bình thường.</li>
+            <li><b>02 Tháo rời</b> — Tháo các lớp khi cần vệ sinh hoặc làm khô.</li>
+            <li><b>03 Bảo trì</b> — Vệ sinh lớp cotton, làm khô lớp chức năng.</li>
+            <li><b>04 Tái sử dụng</b> — Lắp lại khi các bộ phận đã khô và sạch.</li>
+            <li><b>05 Thay thế bộ phận</b> — Chỉ thay bộ phận xuống cấp, không vứt bỏ toàn bộ sản phẩm.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 12 — FROM CONCEPT TO REALITY (Lộ trình)
+         ====================================================== -->
+    <section class="roadmap" id="lo-trinh" aria-labelledby="roadmap-title">
+      <header class="roadmap__head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">12</span> From concept to reality</p>
+          <h2 class="h2" id="roadmap-title" data-split="lines">Từ ý tưởng <em>đến thực tế.</em></h2>
+          <p class="lead">CLIMASOLE hiện ở giai đoạn thiết kế và phát triển ý tưởng. Nguyên mẫu không cần hệ thống điện tử hay dây chuyền phức tạp — có thể bắt đầu bằng tạo hình, cắt, may và lắp ghép ở quy mô học sinh.</p>
+        </div>
+        <div class="badge roadmap__badge" role="img" aria-label="Concept Design — Giai đoạn thiết kế và phát triển nguyên mẫu">
+          <svg class="badge__ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="badge-circle-2" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
+            <text><textPath href="#badge-circle-2" textLength="486" lengthAdjust="spacing">CONCEPT DESIGN • GIAI ĐOẠN THIẾT KẾ VÀ PHÁT TRIỂN NGUYÊN MẪU •</textPath></text>
+          </svg>
+          <svg class="badge__core" viewBox="0 0 400 160" aria-hidden="true"><path data-outline/></svg>
+        </div>
+      </header>
+
+      <div class="done">
+        <p class="done__title">Nhóm đã xây dựng</p>
+        <ul class="done__list">
+          <li>Cấu trúc sản phẩm</li><li>Hai chế độ chức năng</li><li>Phương án lựa chọn vật liệu</li><li>Cơ cấu tháo lắp đề xuất</li>
+          <li>Quy trình chế tạo</li><li>Phương án kiểm chứng</li><li>Khảo sát nhu cầu người dùng</li><li>Dự toán kinh phí</li>
+        </ul>
+      </div>
+
+      <div class="timeline" aria-label="Hướng phát triển">
+        <svg class="timeline__line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10H1000"/></svg>
+        <p class="timeline__here"><span>Chúng tôi đang ở đây</span></p>
+        <ol class="timeline__list">
+          <li><span>Giai đoạn 1</span><b>Hoàn thiện thiết kế và lựa chọn vật liệu</b></li>
+          <li><span>Giai đoạn 2</span><b>Chế tạo nguyên mẫu</b></li>
+          <li><span>Giai đoạn 3</span><b>Kiểm chứng và so sánh với sản phẩm đối chứng</b></li>
+          <li><span>Giai đoạn 4</span><b>Cải tiến cấu trúc, độ dày, sự thoải mái và độ bền</b></li>
+          <li><span>Giai đoạn 5</span><b>Đánh giá khả năng ứng dụng và tối ưu chi phí</b></li>
+        </ol>
+      </div>
+
+      <div class="roadmap__grid">
+        <article class="rcard">
+          <h3 class="rcard__title">Quy trình chế tạo dự kiến</h3>
+          <ol class="rcard__steps">
+            <li>Lựa chọn và xử lý vật liệu.</li>
+            <li>Thiết kế cấu trúc và cơ cấu liên kết.</li>
+            <li>Chế tạo riêng hai lớp chức năng.</li>
+            <li>Lắp ghép trên cùng một đế nền.</li>
+            <li>Kiểm tra, đánh giá và cải tiến.</li>
+          </ol>
+        </article>
+        <article class="rcard">
+          <h3 class="rcard__title">Phương án kiểm chứng</h3>
+          <ul class="rcard__chips">
+            <li>Khả năng hấp thụ nước</li><li>Tốc độ làm khô</li><li>Khả năng nhả nước khi chịu lực</li>
+            <li>Khả năng thông thoáng</li><li>Độ bền, độ ổn định của cơ cấu tháo lắp</li><li>Tiềm năng giảm vật liệu thay thế</li>
+          </ul>
+          <p class="small">Kết quả sẽ được so sánh với miếng lót thông thường trong điều kiện tương đương, thử tối thiểu ba mẫu mỗi cấu hình. <strong>Đây là phương án dự kiến, chưa phải kết quả thí nghiệm.</strong></p>
+        </article>
+        <article class="rcard">
+          <h3 class="rcard__title">Tính khả thi</h3>
+          <dl class="rcard__feas">
+            <div><dt>Nguyên liệu</dt><dd>Có thể tiếp cận và gia công ở quy mô nhỏ.</dd></div>
+            <div><dt>Kỹ thuật</dt><dd>Không phụ thuộc thiết bị điện tử hay dây chuyền phức tạp.</dd></div>
+            <div><dt>Thiết kế</dt><dd>Cấu trúc mô-đun cho phép cải tiến từng bộ phận độc lập.</dd></div>
+            <div><dt>Kinh phí</dt><dd>Đã xây dựng ngân sách dự kiến cho phát triển nguyên mẫu.</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="budget">
+        <div class="budget__head">
+          <p class="budget__num"><span data-odo="1.200.000">1.200.000</span><small>VNĐ</small></p>
+          <p class="budget__label">Tổng kinh phí dự kiến cho chế tạo, thử nghiệm và cải tiến <strong>nguyên mẫu ban đầu</strong> — không phải giá bán của một đôi miếng lót.</p>
+        </div>
+        <div class="budget__bar" aria-hidden="true">
+          <i style="--w:200" data-c="1"></i><i style="--w:250" data-c="2"></i><i style="--w:200" data-c="3"></i><i style="--w:150" data-c="4"></i><i style="--w:250" data-c="5"></i><i style="--w:150" data-c="6"></i>
+        </div>
+        <ul class="budget__list">
+          <li data-c="1"><i></i>Nguyên vật liệu cellulose, xơ dừa, cotton<b>200.000</b></li>
+          <li data-c="2"><i></i>Vật liệu nền và phụ kiện tháo lắp<b>250.000</b></li>
+          <li data-c="3"><i></i>Dụng cụ cắt, tạo hình và chế tạo mẫu<b>200.000</b></li>
+          <li data-c="4"><i></i>Miếng lót đối chứng<b>150.000</b></li>
+          <li data-c="5"><i></i>Vật tư và dụng cụ hỗ trợ thí nghiệm<b>250.000</b></li>
+          <li data-c="6"><i></i>Dự phòng<b>150.000</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 13 — DIGITAL HANDBOOK (Cẩm nang)
+         ====================================================== -->
+    <section class="handbook" id="cam-nang" aria-labelledby="handbook-title">
+      <div class="handbook__inner">
+        <div class="handbook__book" data-handbook>
+          <img class="handbook__fallback" src="assets/img/flipbook/tach-lop.jpg" alt="Hình minh họa trong cẩm nang CLIMASOLE: lớp tiếp xúc tách khỏi lớp chức năng AIR MODE" width="640" height="664" loading="lazy" decoding="async">
+        </div>
+        <div class="handbook__copy">
+          <p class="eyebrow"><span class="eyebrow__num">13</span> Digital Handbook</p>
+          <h2 class="h2" id="handbook-title" data-split="lines">Cẩm nang <em>CLIMASOLE.</em></h2>
+          <p class="lead">Website thiên về trải nghiệm trực quan; cẩm nang cung cấp nội dung giải thích chuyên sâu — từ nhu cầu thực tế, cấu trúc ba lớp, khoa học vật liệu đến phương án kiểm chứng và tính mới.</p>
+          <ul class="handbook__facts">
+            <li><b>45</b> trang</li>
+            <li><b>42</b> chủ đề khám phá</li>
+            <li>Đã bổ sung phần <b>tính mới</b></li>
+          </ul>
+          <div class="handbook__actions">
+            <button class="btn btn--sun" type="button" data-flipbook-open data-magnetic>
+              <span>Đọc flipbook trực tuyến</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>
+            </button>
+            <a class="btn btn--ghost-light" href="assets/docs/CLIMASOLE-cam-nang.pdf" download data-pdf-link data-magnetic>
+              <span>Tải cẩm nang PDF</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            </a>
+          </div>
+          <p class="small handbook__size">PDF · khoảng 8,7 MB</p>
+        </div>
+      </div>
+      <div class="flipbook-modal" role="dialog" aria-modal="true" aria-label="Flipbook CLIMASOLE" hidden>
+        <button class="flipbook-modal__close" type="button" data-flipbook-close>Đóng ✕</button>
+        <div class="flipbook-modal__frame"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 14 — MEET SOLEUTION (Đội dự án)
+         ====================================================== -->
+    <section class="team paper" id="doi-ngu" aria-labelledby="team-title">
+      <div class="team__inner">
+        <div class="team__copy">
+          <p class="eyebrow"><span class="eyebrow__num">14</span> Meet the team</p>
+          <h2 class="team__word" id="team-title" aria-label="SOLEUTION — SOLE (đế giày) và SOLUTION (giải pháp)">
+            <span class="team__eq" aria-hidden="true"><span>SOLE</span><i>+</i><span>SOLUTION</span></span>
+            <span class="team__result" aria-hidden="true">SOLE<span class="team__u">U</span>TION</span>
+          </h2>
+          <p class="lead">SOLEUTION là cách chơi chữ giữa <strong>SOLE</strong> (đế giày) và <strong>SOLUTION</strong> (giải pháp).</p>
+          <dl class="team__info">
+            <div><dt>Đơn vị</dt><dd>Trường THPT FPT Đà Nẵng</dd></div>
+            <div><dt>Cuộc thi</dt><dd>Cuộc thi Ý tưởng Sáng tạo Xanh – Giải pháp sinh thái cho tương lai lần thứ 3</dd></div>
+            <div><dt>Đơn vị tổ chức</dt><dd>Khoa Sinh – Nông nghiệp – Môi trường, Trường Đại học Sư phạm – Đại học Đà Nẵng</dd></div>
+          </dl>
+        </div>
+        <div class="team__board" data-cursor="Kéo">
+          <figure class="polaroid" style="--r:-6deg" data-drag>
+            <div class="polaroid__photo" data-initials="KV"><span>Ảnh thành viên<br>sẽ cập nhật</span></div>
+            <figcaption>Ngô Khánh Vi</figcaption>
+          </figure>
+          <figure class="polaroid" style="--r:5deg" data-drag>
+            <div class="polaroid__photo" data-initials="PV"><span>Ảnh thành viên<br>sẽ cập nhật</span></div>
+            <figcaption>Hoàng Phương Vy</figcaption>
+          </figure>
+          <span class="tape" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECTION 15 — FINAL MESSAGE
+         ====================================================== -->
+    <section class="final" id="thong-diep" aria-labelledby="final-title">
+      <div class="final__anchor insole-anchor" data-insole-anchor="final" data-cursor="CLIMASOLE">
+        <img class="insole-poster" src="assets/img/insole-dry.svg" alt="" width="1000" height="620" decoding="async" loading="lazy">
+      </div>
+      <div class="final__copy">
+        <h2 class="final__title" id="final-title" data-split="lines">Không chỉ thay đổi vật liệu. <em>Thay đổi cách sản phẩm tồn tại.</em></h2>
+        <p class="final__tag">Một đế nền – Hai chế độ – Nhiều vòng đời.</p>
+        <p class="final__sign">CLIMASOLE — Thay đổi một lớp, hướng đến những bước chân bền vững hơn.</p>
+        <div class="final__actions">
+          <a class="btn btn--sun" href="#cam-nang" data-magnetic><span>Đọc cẩm nang</span></a>
+          <a class="btn btn--ghost-light" href="#trang-chu" data-magnetic><span>Về đầu trang</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+        </div>
+      </div>
+      <p class="concept-note final__note">Hình minh họa thiết kế</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <p class="footer__brand">CLIMASOLE <em>— Designed to Adapt.</em></p>
+      <p>Đội SOLEUTION · Ngô Khánh Vi · Hoàng Phương Vy · Trường THPT FPT Đà Nẵng</p>
+    </div>
+    <details class="refs">
+      <summary>Tài liệu tham khảo</summary>
+      <div class="refs__body">
+        <p>Các nguồn tham khảo tập trung vào: tương tác giữa cellulose và nước; đặc tính vật lý và cơ học của xơ dừa; nhiệt độ, độ ẩm và sự thoải mái bên trong giày; nguyên tắc thiết kế tuần hoàn; khảo sát thực tế của nhóm SOLEUTION.</p>
+        <ul>
+          <li>Ellen MacArthur Foundation — Design and the Circular Economy. <a href="https://www.ellenmacarthurfoundation.org/design-and-the-circular-economy-deep-dive" target="_blank" rel="noopener">ellenmacarthurfoundation.org</a></li>
+          <li>Ellen MacArthur Foundation — Circular Design Guide. <a href="https://www.ellenmacarthurfoundation.org/circular-design-guide-a-guide-to-get-going" target="_blank" rel="noopener">ellenmacarthurfoundation.org</a></li>
+          <li>Nghiên cứu về vật liệu giày, nhiệt độ, độ ẩm và cảm nhận thoải mái. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9518374/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC9518374</a></li>
+          <li>Nghiên cứu về vật liệu composite xơ dừa. <a href="https://doi.org/10.3390/jcs9100516" target="_blank" rel="noopener">doi.org/10.3390/jcs9100516</a></li>
+          <li>Khảo sát CLIMASOLE của nhóm SOLEUTION, năm 2026, 23 người tham gia.</li>
+        </ul>
+        <p class="small">Danh mục tài liệu khoa học đầy đủ sẽ được đối chiếu với slide tài liệu tham khảo của nhóm trước khi đăng website chính thức.</p>
+      </div>
+    </details>
+    <div class="footer__bottom">
+      <p class="small">Cuộc thi Ý tưởng Sáng tạo Xanh – Giải pháp sinh thái cho tương lai lần thứ 3 · Khoa Sinh – Nông nghiệp – Môi trường, Trường Đại học Sư phạm – Đại học Đà Nẵng</p>
+      <p class="small">Concept Design — Giai đoạn thiết kế và phát triển nguyên mẫu. Các hình sản phẩm là hình minh họa thiết kế.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/gsap/gsap.min.js" defer></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/gsap/SplitText.min.js" defer></script>
+  <script src="vendor/gsap/DrawSVGPlugin.min.js" defer></script>
+  <script src="vendor/gsap/MorphSVGPlugin.min.js" defer></script>
+  <script src="vendor/gsap/MotionPathPlugin.min.js" defer></script>
+  <script src="vendor/gsap/CustomEase.min.js" defer></script>
+  <script src="vendor/gsap/Flip.min.js" defer></script>
+  <script src="vendor/lenis/lenis.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

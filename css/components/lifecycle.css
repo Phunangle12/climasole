@@ -1,0 +1,146 @@
+/* =========================================================
+   CLIMASOLE — Vòng đời sử dụng (js/components/lifecycle.js)
+   Mọi selector nằm dưới .lifecycle-ring.
+   Tuỳ biến: --lc-size (cạnh tối đa của vòng tròn), --lc-caption-max.
+   ========================================================= */
+.lifecycle-ring {
+  --lc-size: 640px;
+  --lc-caption-max: 34rem;
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  color: var(--c-ink, #26332d);
+  font-family: var(--f-sans, "Be Vietnam Pro", system-ui, sans-serif);
+}
+@supports (height: 1svh) {
+  .lifecycle-ring { --lc-size: min(640px, 70svh); }
+}
+
+.lifecycle-ring__stage {
+  position: relative;
+  width: min(100%, var(--lc-size));
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+}
+.lifecycle-ring .lifecycle-ring__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- Chữ trong SVG ---------- */
+.lifecycle-ring .lc-tag__num {
+  font-family: var(--f-serif, "Playfair Display", Georgia, serif);
+  font-style: italic;
+  font-weight: 500;
+  fill: var(--c-forest, #174c43);
+}
+.lifecycle-ring .lc-tag__label {
+  font-family: var(--f-sans, "Be Vietnam Pro", system-ui, sans-serif);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  fill: var(--c-ink, #26332d);
+}
+.lifecycle-ring .lc-keep__text {
+  font-family: var(--f-sans, "Be Vietnam Pro", system-ui, sans-serif);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Chú thích giai đoạn ---------- */
+.lifecycle-ring .lifecycle-ring__captions {
+  margin: clamp(10px, 2.2vw, 22px) auto 0;
+  padding: 0;
+  list-style: none;
+  max-width: var(--lc-caption-max);
+}
+.lifecycle-ring .lifecycle-ring__caption {
+  margin: 0;
+  padding: 0;
+}
+.lifecycle-ring .lifecycle-ring__num {
+  display: block;
+  font-family: var(--f-serif, "Playfair Display", Georgia, serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  line-height: 1;
+  color: var(--c-forest, #174c43);
+}
+.lifecycle-ring .lifecycle-ring__body { display: block; }
+.lifecycle-ring .lifecycle-ring__title {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(1.08rem, 1.7vw, 1.3rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--c-forest, #174c43);
+}
+.lifecycle-ring .lifecycle-ring__text {
+  display: block;
+  margin-top: 0.3em;
+  font-size: clamp(0.94rem, 1.2vw, 1.04rem);
+  line-height: 1.55;
+  color: var(--c-ink, #26332d);
+  text-wrap: pretty;
+}
+
+/* Chế độ chuyển động: 5 chú thích chồng cùng một ô, chỉ giai đoạn hiện tại hiện rõ */
+.lifecycle-ring:not(.is-reduced) .lifecycle-ring__captions {
+  display: grid;
+  text-align: center;
+}
+.lifecycle-ring:not(.is-reduced) .lifecycle-ring__caption {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.lifecycle-ring:not(.is-reduced) .lifecycle-ring__caption.is-current { pointer-events: auto; }
+.lifecycle-ring:not(.is-reduced) .lifecycle-ring__num {
+  position: relative;
+  padding-bottom: 0.3rem;
+}
+/* Gạch chân vẽ tay dưới số giai đoạn */
+.lifecycle-ring:not(.is-reduced) .lifecycle-ring__num::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1.6em;
+  height: 0.32em;
+  transform: translateX(-50%);
+  background: no-repeat center / 100% 100%
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8'%3E%3Cpath d='M2 5.5C10 2.5 22 2 38 3.6' fill='none' stroke='%23EBC64B' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Giảm chuyển động: danh sách đầy đủ dưới vòng tròn */
+.lifecycle-ring.is-reduced .lifecycle-ring__captions {
+  display: grid;
+  gap: 0;
+  text-align: left;
+  border-top: 1px solid var(--c-line, rgba(38, 51, 45, 0.14));
+}
+.lifecycle-ring.is-reduced .lifecycle-ring__caption {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--c-line, rgba(38, 51, 45, 0.14));
+}
+.lifecycle-ring.is-reduced .lifecycle-ring__num { font-size: 1.6rem; }
+.lifecycle-ring.is-reduced .lifecycle-ring__text { margin-top: 0.15em; }
+
+@media (max-width: 480px) {
+  .lifecycle-ring .lifecycle-ring__captions { padding-inline: 4px; }
+}
