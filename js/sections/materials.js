@@ -63,7 +63,7 @@ export function initMaterials({ reduced }) {
       try {
         const scene = kind === 'cellulose'
           ? mol.createMoleculeScene(el, { reducedMotion: reduced })
-          : fibers.createFiberScene(el, { preset: kind, reducedMotion: reduced, flow: 0.7 });
+          : fibers.createFiberScene(el, { preset: kind, reducedMotion: reduced, flow: matchMedia('(pointer: coarse)').matches ? 0.4 : 0.7 });
         if (kind === 'cellulose') scene.setBonding?.(0.8);
         scene.setActive(false);
         scenes.push({ el, scene, visible: false });
@@ -78,8 +78,17 @@ export function initMaterials({ reduced }) {
       item.scene.setActive(en.isIntersecting);
     }), { rootMargin: '60px' });
     scenes.forEach((s) => io.observe(s.el));
+    // Điện thoại: vẽ cảnh vật liệu 30 khung/giây (đủ mượt cho chuyển động chậm, nhẹ gấp đôi)
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    let acc = 0;
+    let skip = false;
     gsap.ticker.add((time, deltaMs) => {
-      for (const s of scenes) if (s.visible) s.scene.tick(Math.min(deltaMs / 1000, 0.05), time);
+      acc += deltaMs;
+      skip = !skip;
+      if (coarse && skip) return;
+      const d = Math.min(acc / 1000, 0.05);
+      acc = 0;
+      for (const s of scenes) if (s.visible) s.scene.tick(d, time);
     });
   }, '900px');
 }

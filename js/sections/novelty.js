@@ -26,7 +26,7 @@ export function initNovelty({ reduced }) {
 
       // Thẻ phía sau lùi lại khi thẻ kế tiếp trượt lên phủ
       const next = cards[i + 1];
-      if (next) {
+      if (next && !matchMedia('(pointer: coarse)').matches) { // điện thoại: chỉ xếp chồng, không co giãn (nhẹ hơn)
         gsap.to(card, {
           scale: 0.9, '--dim': 0.28, ease: 'none',
           scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 30%', scrub: true },

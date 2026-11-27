@@ -63,7 +63,10 @@ export function initMeet({ stage, reduced }) {
       scrollTrigger: { trigger: sec.querySelector('.meet__numbers'), start: 'top 88%', once: true },
     });
     const photo = sec.querySelector('.meet__photo img');
-    gsap.fromTo(photo, { clipPath: 'inset(18% 18% 18% 18% round 24px)', scale: 1.08 }, {
+    // clip-path cuộn tới đâu vẽ lại tới đó → rất nặng trên điện thoại; ở đó chỉ trượt + hiện dần
+    if (matchMedia('(pointer: coarse)').matches) {
+      gsap.from(photo, { y: 60, opacity: 0, duration: 1.1, ease: 'climaOut', scrollTrigger: { trigger: photo, start: 'top 90%', once: true } });
+    } else gsap.fromTo(photo, { clipPath: 'inset(18% 18% 18% 18% round 24px)', scale: 1.08 }, {
       clipPath: 'inset(0% 0% 0% 0% round 24px)', scale: 1, ease: 'none',
       scrollTrigger: { trigger: photo, start: 'top 95%', end: 'center 55%', scrub: true },
     });

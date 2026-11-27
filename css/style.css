@@ -248,7 +248,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 500; }
 .hero { position: relative; min-height: 100svh; overflow: hidden; color: var(--c-forest); }
 .hero__bg { position: absolute; inset: 0; }
 .hero__sun { position: absolute; inset: 0; background: var(--c-sun); }
-.hero__rays { position: absolute; width: 70vmax; height: 70vmax; left: -18vmax; top: -24vmax; opacity: 0.55; }
+.hero__rays { position: absolute; width: 70vmax; height: 70vmax; left: -18vmax; top: -24vmax; opacity: 0.55; will-change: transform; }
 .hero__rays polygon, .modes__rays polygon { fill: var(--c-sun-soft); }
 .hero__rain-bg, .hero__rain {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -401,7 +401,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 500; }
 .modes__bg--air { background: var(--c-sun); }
 .modes__bg--dry { background: var(--c-rain); clip-path: circle(0% at 50% 20%); }
 .modes[data-mode="dry"] .modes__bg--dry { clip-path: circle(150% at 50% 20%); }
-.modes__rays { position: absolute; width: 90vmax; height: 90vmax; left: 50%; top: -30vmax; margin-left: -45vmax; opacity: 0.6; }
+.modes__rays { position: absolute; width: 90vmax; height: 90vmax; left: 50%; top: -30vmax; margin-left: -45vmax; opacity: 0.6; will-change: transform; }
 .modes__drizzle {
   position: absolute; inset: -180px 0 0; opacity: 0.35; will-change: transform;
   background-image: repeating-linear-gradient(105deg, transparent 0 22px, rgba(245, 241, 230, 0.55) 22px 23.5px, transparent 23.5px 64px);

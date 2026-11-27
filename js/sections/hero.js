@@ -129,7 +129,8 @@ export function initHero({ stage, reduced, scroller }) {
   }
 
   if (!reduced) {
-    gsap.to(rays, { rotation: 360, svgOrigin: '0 0', duration: 110, repeat: -1, ease: 'none' });
+    // Xoay cả khối <svg> (GPU tổng hợp) thay vì nhóm bên trong (phải vẽ lại mỗi khung hình)
+    gsap.to(hero.querySelector('.hero__rays'), { rotation: 360, transformOrigin: '50% 50%', duration: 110, repeat: -1, ease: 'none' });
     gsap.to(badge.querySelector('.badge__ring'), { rotation: 360, duration: 26, repeat: -1, ease: 'none' });
   }
 

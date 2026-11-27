@@ -92,6 +92,9 @@ export class Stage {
       this.pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
     }, { passive: true });
     this.resize();
+    // Biên dịch sẵn mọi shader (kể cả hạt khí, giọt nước, lớp DRY đang ẩn) ngay khi tải,
+    // tránh cú khựng lần đầu cuộn tới khu vực AIR/DRY.
+    try { renderer.compile(this.scene, this.camera); } catch { /* bỏ qua */ }
   }
 
   resize() {
@@ -285,7 +288,8 @@ export class Stage {
     }
     const rect = best.el.getBoundingClientRect();
     const frame = this.canvas.getBoundingClientRect();
-    const pose = best.provider({ rect, vw, vh, time, dt, pointer: this.pointerSmooth, weight: 1 });
+    // time = 0: tắt chuyển động lơ lửng trên điện thoại → mô hình đứng yên khi không tương tác
+    const pose = best.provider({ rect, vw, vh, time: 0, dt, pointer: this.pointerSmooth, weight: 1 });
     const acc = {};
     for (const k of KEYS) acc[k] = pose[k] ?? DEFAULTS[k];
     // Tọa độ trong khung canvas — không đổi khi cuộn, nên mô hình "dính" chặt vào trang
@@ -294,6 +298,18 @@ export class Stage {
     this.dampPose(acc, dt, true);
     this.opacity = damp(this.opacity, 1, 6, dt);
     this.setOpacity(this.opacity);
+    // Vẽ theo nhu cầu: canvas đã cuộn cùng trang, nên chỉ vẽ lại khi tư thế / chế độ / tương tác đổi
+    const c = this.cur;
+    const u = this.user;
+    const ov = this.override;
+    const sig = [c.cx, c.cy, c.size, c.tilt, c.spin, c.roll, c.yaw, c.explode, c.peel, this.mode.p, this.focusMix, ov.mix, ov.value,
+      u.spin, u.tilt, u.vSpin, this.w, this.h].map((v) => v.toFixed(3)).join('|') + (this.focus || '') + ov.target + u.dragging;
+    const animating = !this.reduced && c.fx > 0.01; // hạt không khí / giọt nước cần vẽ liên tục
+    if (!animating && sig === this.lastSig) return;
+    // Chỉ còn hạt chuyển động (tư thế đứng yên): vẽ 30 khung/giây là đủ mượt, nhẹ gấp đôi
+    this.alt = !this.alt;
+    if (animating && sig === this.lastSig && this.alt) return;
+    this.lastSig = sig;
     this.renderFrame(dt, time, this.w, this.h);
   }
 

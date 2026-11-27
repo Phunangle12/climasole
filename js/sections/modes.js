@@ -40,7 +40,7 @@ export function initModes({ stage, reduced }) {
   panels[state.mode].classList.add('is-current');
   strips[state.mode].classList.add('is-current');
   if (!reduced) {
-    gsap.to(sec.querySelector('[data-rays]'), { rotation: 360, svgOrigin: '0 0', duration: 140, repeat: -1, ease: 'none' });
+    gsap.to(sec.querySelector('.modes__rays'), { rotation: 360, transformOrigin: '50% 50%', duration: 140, repeat: -1, ease: 'none' });
     gsap.from(sec.querySelector('.mode-switch'), {
       scale: 0.7, opacity: 0, rotationX: -40, transformPerspective: 800, duration: 1.2, ease: 'back.out(1.6)',
       scrollTrigger: { trigger: sec.querySelector('.mode-switch'), start: 'top 88%', once: true },

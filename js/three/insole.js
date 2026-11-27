@@ -143,13 +143,13 @@ export class InsoleModel {
 
     // Hạt: không khí qua lỗ (AIR) và giọt nước (DRY)
     const holesWorld = holes.map(([u, v]) => [(u - 0.5) * LENGTH, -v * LENGTH]);
-    this.airFlow = createAirFlow(holesWorld, { count: coarse ? 150 : 280 });
+    this.airFlow = createAirFlow(holesWorld, { count: coarse ? 110 : 280 });
     this.airFlow.points.position.y = THICK.functional;
     this.air.add(this.airFlow.points);
 
     const rand = mulberry32(99);
     const landing = [];
-    while (landing.length < (coarse ? 16 : 26)) {
+    while (landing.length < (coarse ? 12 : 26)) {
       const p = [0.08 + rand() * 0.86, -0.17 + rand() * 0.32];
       if (pointInPolygon(p, outline)) landing.push([(p[0] - 0.5) * LENGTH, -p[1] * LENGTH]);
     }
